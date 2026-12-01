@@ -152,10 +152,10 @@ pnpm install
                 </a>
             </td>
             <td align="center">
-                <a href="https://github.com/wang-danni">
-                    <img src="https://avatars.githubusercontent.com/u/126050206?v=4" width="100;" alt="wang-danni"/>
+                <a href="https://github.com/Dawn-dd">
+                    <img src="https://avatars.githubusercontent.com/u/126050206?v=4" width="100;" alt="Dawn-dd"/>
                     <br />
-                    <sub><b>wang-danni</b></sub>
+                    <sub><b>dn</b></sub>
                 </a>
             </td>
 		</tr>
