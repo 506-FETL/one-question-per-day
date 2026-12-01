@@ -9,7 +9,7 @@ import Description from './README.md'
     <ProblemDescription>
       <Description />
     </ProblemDescription>
-    <ProblemAnswer>
+    <ProblemAnswer title="我的练习 · 渲染阶段" instruction="点「更新」触发一次渲染，查看阶段文字。">
       <FirstRender />
     </ProblemAnswer>
   </Problems>

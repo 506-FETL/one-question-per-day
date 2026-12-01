@@ -28,7 +28,7 @@ const { element, hovered } = useHover()
 </script>
 
 <template>
-  <div ref="element" class="rounded border p-8">
+  <div ref="element" class="exercise-demo exercise-hover" :data-hovered="hovered">
     {{ hovered ? '已悬停' : '将指针移入这里' }}
   </div>
 </template>

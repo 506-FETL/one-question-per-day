@@ -15,9 +15,7 @@
 ## 函数签名
 
 ```ts
-export function promiseAny<T>(iterable: Iterable<T>): Promise<Awaited<T>> {
-  // 在这里完成实现
-}
+declare function promiseAny<T>(iterable: Iterable<T>): Promise<Awaited<T>>
 ```
 
 ## 示例
@@ -33,6 +31,14 @@ catch (error) {
 }
 ```
 
+### 等待第一个成功者
+
+候选甲先失败时只能记下失败原因，仍需等待乙。只要乙成功，外层就交付乙的值。只有所有候选都失败，外层才交付 AggregateError。
+
+## 边界自测
+
+让后登记的请求先失败，再让第一项失败。errors[0] 依然要对应第一项。空输入也走失败分支，此时 errors 是空数组。
+
 ## 提示
 
 成功处理器尝试解决聚合 Promise。拒绝处理器按输入位置记下错误，只有剩余候选数量降到零才整体拒绝。
@@ -41,8 +47,13 @@ catch (error) {
 
 为所有候选失败时的 AggregateError 增加每个来源的标记，方便定位哪项失败。
 
-## 文件说明
+## 动手练习
 
-- JavaScript 练习填写 `promiseAny.js`，运行 `promiseAny.spec.js`。
-- TypeScript 练习填写 `ts/promiseAny.ts`，运行 `ts/promiseAny.spec.ts`。
-- 参考实现放在两个版本各自的 `answer` 文件中。
+在本题目录填写 `promiseAny.js`，或在 `ts/promiseAny.ts` 中完成 TypeScript 版本。以下命令从仓库根目录运行，分别验证两个版本。
+
+```sh
+pnpm --dir packages/problems/base exec vitest run --environment jsdom "Day 60/promiseAny.spec.js"
+pnpm --dir packages/problems/base exec vitest run --environment jsdom "Day 60/ts/promiseAny.spec.ts"
+```
+
+完成后可对照 `answer.js` 和 `ts/answer.ts` 查看参考实现。

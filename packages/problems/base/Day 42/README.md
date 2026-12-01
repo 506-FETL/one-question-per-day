@@ -15,14 +15,11 @@
 ## 函数签名
 
 ```ts
-export class EventEmitter {
-  subscribe<A extends unknown[]>(_event: PropertyKey, _callback: (...args: A) => void): { release: () => void } {
-    // 在这里完成实现
+declare class EventEmitter {
+  subscribe<A extends unknown[]>(event: PropertyKey, callback: (...args: A) => void): {
+    release: () => void
   }
-
-  emit(_event: PropertyKey, ..._args: unknown[]): void {
-    // 在这里完成实现
-  }
+  emit(event: PropertyKey, ...args: unknown[]): void
 }
 ```
 
@@ -39,6 +36,14 @@ registration.release()
 emitter.emit('done', 2) // 只输出一次 2
 ```
 
+### 一次注册对应一次释放
+
+把同一监听函数注册两次，再发送 done(1)，输出两次 1。释放第一张订阅凭据后再发送 done(2)，只剩第二次注册接收 2。
+
+## 边界自测
+
+对第一张凭据连续 release 两次，再发送另一种事件名。既不能误移除第二张订阅，也不能把另一事件的参数交给 done 的监听器。
+
 ## 提示
 
 给每次订阅建立独立记录，即使回调是同一个函数也保留两份。派发前或派发时明确监听列表变化的规则。
@@ -47,8 +52,13 @@ emitter.emit('done', 2) // 只输出一次 2
 
 加入只执行一次的订阅，并考虑监听器在派发时取消自身或注册新监听的行为。
 
-## 文件说明
+## 动手练习
 
-- JavaScript 练习填写 `EventEmitter.js`，运行 `EventEmitter.spec.js`。
-- TypeScript 练习填写 `ts/EventEmitter.ts`，运行 `ts/EventEmitter.spec.ts`。
-- 参考实现放在两个版本各自的 `answer` 文件中。
+在本题目录填写 `EventEmitter.js`，或在 `ts/EventEmitter.ts` 中完成 TypeScript 版本。以下命令从仓库根目录运行，分别验证两个版本。
+
+```sh
+pnpm --dir packages/problems/base exec vitest run --environment jsdom "Day 42/EventEmitter.spec.js"
+pnpm --dir packages/problems/base exec vitest run --environment jsdom "Day 42/ts/EventEmitter.spec.ts"
+```
+
+完成后可对照 `answer.js` 和 `ts/answer.ts` 查看参考实现。

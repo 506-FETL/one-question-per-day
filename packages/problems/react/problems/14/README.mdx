@@ -4,22 +4,44 @@ import Reference from './answer'
 
 ## 题目描述
 
-编写泛型 useArray，通过统一接口管理组件内的列表。
+给列表编辑器加上追加和按位置删除两种操作，列表按加入顺序展示数字。初始内容为 2、6、9。相同数字可以出现多次，每次删除应只影响指定位置。
+
+<a className="practice-jump" href="#my-exercise">跳到我的练习</a>
+
+## 参考演示
+
+追加数字或删除第二项，对照列表顺序。
+
+<Reference />
+
+## 操作与预期结果
+
+| 操作 | 应看到的结果 | 验证的行为 |
+| --- | --- | --- |
+| 点「删除第二项」 | 2、6、9 变成 2、9 | 删除的是下标 1 上的 6 |
+| 点两次「添加 5」 | 依次为 2、9、5 和 2、9、5、5 | 重复值分别占一个位置 |
+| 反复删除第二项直到只剩 2，再点一次 | 仍为 2 | 越界的删除不改变列表 |
 
 ## 接口与行为
 
 返回 value、push(item) 和 removeByIndex(index)。只有合法的整数下标才能删除，已有值的顺序保持不变。
 
-| 参数或状态 | 类型 | 行为 |
+| 参数或状态 | 类型或入口 | 约定 |
 | --- | --- | --- |
-| initial | `readonly T[]` | 只作为初始值，不由后续操作直接修改 |
-| push | `(item: T) => void` | 在当前列表末尾追加 |
-| removeByIndex | `(index: number) => void` | 只删除合法下标对应的一项 |
+| initial | `readonly T[]` | 读取初始列表；后续增删不改变调用方传入的数组。 |
+| value | `T[]` | 按当前次序包含所有项，允许相同值出现多次。 |
+| push 和 removeByIndex | `(item: T) => void 与 (index: number) => void` | 向末尾追加，或删除一个合法整数下标的项。 |
 
 ## 类型定义
 
 ~~~ts
-useArray<T>(initial: readonly T[]): ArrayState<T>
+// #region signature
+declare function useArray<T>(initial: readonly T[]): {
+  value: T[]
+  push: (item: T) => void
+  removeByIndex: (index: number) => void
+}
+// #endregion signature
 ~~~
 
 ## 用法示例
@@ -27,46 +49,34 @@ useArray<T>(initial: readonly T[]): ArrayState<T>
 ### 合并多次列表更新
 
 ~~~ts
+// #region usage
 const list = useArray([2, 6, 9])
-list.removeByIndex(1)
-list.push(5)
-// 状态提交后，value 应为 [2, 9, 5]。
-~~~
-
-### 在应用里引入
-
-~~~tsx
-import ArrayState from './ArrayState'
-
-export default function App() {
-  return <ArrayState />
+function edit() {
+  list.removeByIndex(1)
+  list.push(5)
 }
+// 按钮绑定 edit，一次点击后的列表为 [2, 9, 5]。
+// #endregion usage
 ~~~
-
-### 操作与状态变化
-
-初始列表是 2、6、9。点「删除第二项」后为 2、9，点「添加 5」后为 2、9、5。两个按钮只操作当前列表。
 
 ## 边界条件
 
 删除越界下标或负数时保持原列表。操作不修改传入的初始数组。
 
-## 测试要点
+## 实现提示
 
-下标从 0 开始。越界、负数、非整数和空数组删除都不应改变列表。
-
-## 提示
-
-用新数组表示更新，使用 filter 按索引删除，空值不代表不存在的项。
+追加和删除都基于最新列表计算。先复制初始输入并保留旧列表，以便相邻操作不覆盖，以及外部的初始数组不被改写。
 
 ## 进阶
 
 增加 replaceAt 和 clear，区分下标非法与目标元素为 undefined。
 
-## 如何练习
+## 动手练习
 
-填写 `ArrayState.tsx` 中标出的待实现逻辑，题目页右侧展示当前实现。测试用例放在 `ArrayState.spec.tsx`。
+从仓库根目录运行 `pnpm problem:react`，在右上角选择 Day 14。编辑 `ArrayState.tsx` 中的 TODO，在「我的练习」中按上表核对。
 
-## 参考演示
+~~~sh
+pnpm --dir packages/problems/react exec vitest run problems/14/ArrayState.spec.tsx
+~~~
 
-<Reference />
+测试导入练习文件。实现完成后，可在同目录的 `answer.tsx` 对照参考实现。

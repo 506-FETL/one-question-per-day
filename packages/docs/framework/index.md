@@ -27,4 +27,4 @@ next:
 | [15](./15) | 为代理状态实现按键订阅 | React / Vue / TypeScript |
 | [16](./16) | 从异步回调查询组件是否仍挂载 | React / Vue / TypeScript |
 | [17](./17) | 在点击面板外侧时关闭面板 | React / Vue / TypeScript |
-| [18](./18) | 仅在依赖首次变化后执行副作用 | React / Vue / TypeScript |
+| [18](./18) | 跳过首次挂载，在依赖变化后执行副作用 | React / Vue / TypeScript |

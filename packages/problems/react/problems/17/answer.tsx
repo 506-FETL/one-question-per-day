@@ -22,12 +22,12 @@ export default function OutsideClickExample() {
   const [open, setOpen] = useState(false)
   const ref = useClickOutside<HTMLDivElement>(() => setOpen(false))
   return (
-    <section>
-      <div ref={ref}>
+    <section className="exercise-demo">
+      <div ref={ref} className="inside-target">
         <button type="button" aria-expanded={open} onClick={() => setOpen(value => !value)}>打开面板</button>
-        {open && <p className="rounded border p-3">这里是面板内部</p>}
+        {open && <p>这里是面板内部</p>}
       </div>
-      <p className="mt-4 p-4">这里是面板外部</p>
+      <p className="outside-target">这里是面板外部</p>
     </section>
   )
 }

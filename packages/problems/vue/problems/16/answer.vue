@@ -30,7 +30,7 @@ const DeferredUpdate = defineComponent({
 </script>
 
 <template>
-  <section>
+  <section class="exercise-demo">
     <button type="button" @click="visible = !visible">切换子组件</button>
     <DeferredUpdate v-if="visible" />
   </section>

@@ -13,7 +13,9 @@ const { enabled, toggle } = useToggle()
 </script>
 
 <template>
-  <button type="button" :aria-pressed="enabled" @click="toggle">
-    通知（{{ enabled ? '开' : '关' }}）
-  </button>
+  <section class="exercise-demo exercise-toggle">
+    <button type="button" :aria-pressed="enabled" @click="toggle">
+      通知（{{ enabled ? '开' : '关' }}）
+    </button>
+  </section>
 </template>

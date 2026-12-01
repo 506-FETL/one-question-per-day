@@ -15,9 +15,7 @@
 ## 函数签名
 
 ```ts
-export function correspondingNode(firstRoot: Element, secondRoot: Element, target: Element): Element | null {
-  // 在这里完成实现
-}
+declare function correspondingNode(firstRoot: Element, secondRoot: Element, target: Element): Element | null
 ```
 
 ## 示例
@@ -32,6 +30,14 @@ correspondingNode(source, destination, source.querySelector('b')).textContent
 // '对应'
 ```
 
+### 用元素位置描述目标
+
+从源根出发，目标 b 位于第 1 个下标的 section 内，再取它下标为 0 的子元素。到另一棵树沿 [1, 0] 取值，节点的文字或 id 都无需一致。
+
+## 边界自测
+
+在源树的 section 前插入一段文本，路径仍应为 [1, 0]。从目标树删去 section 后再找，应返回 null，不能退回到最近的匹配祖先。
+
 ## 提示
 
 从目标元素向上找到根，记录每一层的子元素下标。把下标序列反向应用到另一棵树上。
@@ -40,8 +46,13 @@ correspondingNode(source, destination, source.querySelector('b')).textContent
 
 如果树里混有文本节点和注释，改用 childNodes 支持任意节点，并明确两棵树的同构条件。
 
-## 文件说明
+## 动手练习
 
-- JavaScript 练习填写 `correspondingNode.js`，运行 `correspondingNode.spec.js`。
-- TypeScript 练习填写 `ts/correspondingNode.ts`，运行 `ts/correspondingNode.spec.ts`。
-- 参考实现放在两个版本各自的 `answer` 文件中。
+在本题目录填写 `correspondingNode.js`，或在 `ts/correspondingNode.ts` 中完成 TypeScript 版本。以下命令从仓库根目录运行，分别验证两个版本。
+
+```sh
+pnpm --dir packages/problems/base exec vitest run --environment jsdom "Day 45/correspondingNode.spec.js"
+pnpm --dir packages/problems/base exec vitest run --environment jsdom "Day 45/ts/correspondingNode.spec.ts"
+```
+
+完成后可对照 `answer.js` 和 `ts/answer.ts` 查看参考实现。

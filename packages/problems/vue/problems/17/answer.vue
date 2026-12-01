@@ -23,11 +23,11 @@ const element = useClickOutside(() => {
 </script>
 
 <template>
-  <section>
-    <div ref="element">
+  <section class="exercise-demo">
+    <div ref="element" class="inside-target">
       <button type="button" :aria-expanded="open" @click="open = !open">打开面板</button>
-      <p v-if="open" class="rounded border p-3">这里是面板内部</p>
+      <p v-if="open">这里是面板内部</p>
     </div>
-    <p class="mt-4 p-4">这里是面板外部</p>
+    <p class="outside-target">这里是面板外部</p>
   </section>
 </template>

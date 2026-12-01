@@ -9,3 +9,9 @@ it('保留 getter，复制时不读取值', () => {
   expect(Object.getOwnPropertyDescriptor(target, 'value')?.get).toBe(getter)
   expect(Reflect.get(target, 'value')).toBe(5)
 })
+
+it('复制数据属性时保留只读标记', () => {
+  const from = Object.defineProperty({}, 'id', { value: 6, enumerable: true, writable: false })
+  const result = completeAssign({}, from)
+  expect(Object.getOwnPropertyDescriptor(result, 'id')).toMatchObject({ writable: false, value: 6 })
+})

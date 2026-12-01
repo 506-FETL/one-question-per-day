@@ -16,12 +16,8 @@
 
 ```ts
 type Done<T> = (error: unknown, value?: T) => void
-
 type Task<T> = (done: Done<T>, input?: T) => void
-
-export function sequence<T>(tasks: readonly Task<T>[]): (done: Done<T>, initial: T) => void {
-  // 在这里完成实现
-}
+declare function sequence<T>(tasks: readonly Task<T>[]): (done: Done<T>, initial: T) => void
 ```
 
 ## 示例
@@ -35,6 +31,14 @@ run((error, value) => console.log(error, value), 4)
 // null 18
 ```
 
+### 串行任务的输入来自哪里
+
+初始值为 4，第一个任务回调 done(null, 6) 之后第二个任务才启动，并以 6 为输入。它交付 18，最终回调收到 null 和 18。
+
+## 边界自测
+
+第一个任务若同时回调两次，第二个任务也只能启动一次。若给的是空任务列表，最终回调直接收到初始值；第一步报错则后续任务均应跳过。
+
 ## 提示
 
 把任务下标和当前值保存进执行闭包。只有收到成功信号才能移动到下一任务。
@@ -43,8 +47,13 @@ run((error, value) => console.log(error, value), 4)
 
 允许为每一步配置超时或取消信号，明确取消发生时最终回调得到什么。
 
-## 文件说明
+## 动手练习
 
-- JavaScript 练习填写 `sequence.js`，运行 `sequence.spec.js`。
-- TypeScript 练习填写 `ts/sequence.ts`，运行 `ts/sequence.spec.ts`。
-- 参考实现放在两个版本各自的 `answer` 文件中。
+在本题目录填写 `sequence.js`，或在 `ts/sequence.ts` 中完成 TypeScript 版本。以下命令从仓库根目录运行，分别验证两个版本。
+
+```sh
+pnpm --dir packages/problems/base exec vitest run --environment jsdom "Day 55/sequence.spec.js"
+pnpm --dir packages/problems/base exec vitest run --environment jsdom "Day 55/ts/sequence.spec.ts"
+```
+
+完成后可对照 `answer.js` 和 `ts/answer.ts` 查看参考实现。

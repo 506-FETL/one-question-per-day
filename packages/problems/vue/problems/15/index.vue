@@ -9,7 +9,7 @@ import Description from './README.md'
     <ProblemDescription>
       <Description />
     </ProblemDescription>
-    <ProblemAnswer>
+    <ProblemAnswer title="我的练习 · 按字段订阅" instruction="分别写入计数和备注，对照两处读数。">
       <ProxyState />
     </ProblemAnswer>
   </Problems>

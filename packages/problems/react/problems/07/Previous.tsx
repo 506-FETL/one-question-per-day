@@ -9,7 +9,7 @@ export default function PreviousExample() {
   const [count, setCount] = useState(0)
   const previous = usePrevious(count)
   return (
-    <section>
+    <section className="exercise-demo">
       <button type="button" onClick={() => setCount(value => value + 1)}>加 1</button>
       <p>
         当前：

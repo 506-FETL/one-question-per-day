@@ -9,7 +9,7 @@ import Description from './README.md'
     <ProblemDescription>
       <Description />
     </ProblemDescription>
-    <ProblemAnswer>
+    <ProblemAnswer title="我的练习 · 姓名输入区" instruction="用 Tab 在两个输入框与区域外按钮之间移动。">
       <FocusRegion />
     </ProblemAnswer>
   </Problems>

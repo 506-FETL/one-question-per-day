@@ -12,7 +12,7 @@ const previous = usePrevious(count)
 </script>
 
 <template>
-  <section>
+  <section class="exercise-demo">
     <button type="button" @click="count++">加 1</button>
     <p>当前：{{ count }}，上次：{{ previous ?? '无' }}</p>
   </section>

@@ -10,7 +10,7 @@ export default function DebounceExample() {
   const [value, setValue] = useState('')
   const debounced = useDebounce(value, 350)
   return (
-    <section>
+    <section className="exercise-demo">
       <label>
         即时输入
         <input value={value} onChange={event => setValue(event.target.value)} />

@@ -16,10 +16,7 @@
 
 ```ts
 type UpdateCommand = Record<PropertyKey, unknown>
-
-export function update<T>(value: T, command: UpdateCommand): T {
-  // 在这里完成实现
-}
+declare function update<T>(value: T, command: UpdateCommand): T
 ```
 
 ## 示例
@@ -33,6 +30,14 @@ state.queue // [1]
 next.meta === state.meta // true
 ```
 
+### 哪些对象需要重新创建
+
+队列新增 2 会改变根对象与 queue 分支，旧数组仍是 [1]，新数组为 [1, 2]。meta 这一路没有命令，两个根对象仍引用同一份 meta。
+
+## 边界自测
+
+分别试一次 $set 写入 false、$merge 覆盖一个字段、$apply 将数字翻倍。判断命令是否存在时若依赖值的真假，$set: false 会被漏掉。
+
 ## 提示
 
 先识别当前层直接命令。递归到字段更新时，仅复制当前容器，再把更新后的字段写回。
@@ -41,8 +46,13 @@ next.meta === state.meta // true
 
 增加就地删除命令或数组 splice 命令，保持未涉及分支的引用不变。
 
-## 文件说明
+## 动手练习
 
-- JavaScript 练习填写 `update.js`，运行 `update.spec.js`。
-- TypeScript 练习填写 `ts/update.ts`，运行 `ts/update.spec.ts`。
-- 参考实现放在两个版本各自的 `answer` 文件中。
+在本题目录填写 `update.js`，或在 `ts/update.ts` 中完成 TypeScript 版本。以下命令从仓库根目录运行，分别验证两个版本。
+
+```sh
+pnpm --dir packages/problems/base exec vitest run --environment jsdom "Day 38/update.spec.js"
+pnpm --dir packages/problems/base exec vitest run --environment jsdom "Day 38/ts/update.spec.ts"
+```
+
+完成后可对照 `answer.js` 和 `ts/answer.ts` 查看参考实现。

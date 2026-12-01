@@ -19,10 +19,7 @@ interface Chain {
   (value: number): Chain
   [Symbol.toPrimitive]: () => number
 }
-
-export function sum(total = 0): Chain {
-  // 在这里完成实现
-}
+declare function sum(total?: number): Chain
 ```
 
 ## 示例
@@ -31,8 +28,16 @@ export function sum(total = 0): Chain {
 const base = sum(4)
 Number(base(3)(-2)) // 5
 Number(base) // 4
-+sum(0)(8) // 8
+Number(sum(0)(8)) // 8
 ```
+
+### 如何保留可继续调用的合计
+
+sum(4) 产生一个带当前总额的函数。在它上面依次补 3 和 -2 得到总额 5，原先那份仍代表 4。展示余额时再通过 Number 转换。
+
+## 边界自测
+
+从同一个 sum(4) 分别追加 0 和 -4。两条分支转成数字后应为 4、0，原分支仍是 4。把总额放在所有调用共用的可变变量里会破坏这个性质。
 
 ## 提示
 
@@ -42,8 +47,13 @@ Number(base) // 4
 
 为 BigInt 设计单独版本，明确混用 number 和 bigint 时的行为。
 
-## 文件说明
+## 动手练习
 
-- JavaScript 练习填写 `sum.js`，运行 `sum.spec.js`。
-- TypeScript 练习填写 `ts/sum.ts`，运行 `ts/sum.spec.ts`。
-- 参考实现放在两个版本各自的 `answer` 文件中。
+在本题目录填写 `sum.js`，或在 `ts/sum.ts` 中完成 TypeScript 版本。以下命令从仓库根目录运行，分别验证两个版本。
+
+```sh
+pnpm --dir packages/problems/base exec vitest run --environment jsdom "Day 49/sum.spec.js"
+pnpm --dir packages/problems/base exec vitest run --environment jsdom "Day 49/ts/sum.spec.ts"
+```
+
+完成后可对照 `answer.js` 和 `ts/answer.ts` 查看参考实现。

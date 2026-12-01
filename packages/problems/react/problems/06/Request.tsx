@@ -7,19 +7,29 @@ export function useSWR<T>(key: string | null, fetcher: (key: string) => Promise<
 }
 
 function fetchLabel(key: string) {
-  return new Promise<string>((resolve) => {
-    setTimeout(() => resolve(key.toUpperCase()), key === 'a' ? 450 : 150)
+  return new Promise<string>((resolve, reject) => {
+    setTimeout(() => {
+      if (key === 'error')
+        reject(new Error('读取失败'))
+      else
+        resolve(key.toUpperCase())
+    }, key === 'a' ? 450 : 150)
   })
 }
 
 export default function RequestExample() {
-  const [key, setKey] = useState('a')
-  const { data, error, loading } = useSWR(key, fetchLabel)
+  const [key, setKey] = useState<string | null>('a')
+  const state = useSWR(key, fetchLabel)
   return (
-    <section>
-      <button type="button" onClick={() => setKey('a')}>查询 A</button>
-      <button type="button" onClick={() => setKey('b')}>查询 B</button>
-      <p aria-live="polite">{loading ? '读取中' : error ? '读取失败' : data}</p>
+    <section className="exercise-demo exercise-request">
+      <button type="button" aria-pressed={key === 'a'} onClick={() => setKey('a')}>查询 A</button>
+      <button type="button" aria-pressed={key === 'b'} onClick={() => setKey('b')}>查询 B</button>
+      <button type="button" onClick={() => setKey('error')}>模拟失败</button>
+      <button type="button" onClick={() => setKey(null)}>暂停</button>
+      <div className="exercise-readout">
+        <span>查询结果</span>
+        <p aria-live="polite" data-failed={'error' in state}>{key === null ? '已暂停' : state.loading ? '读取中' : 'error' in state ? '读取失败' : state.data}</p>
+      </div>
     </section>
   )
 }

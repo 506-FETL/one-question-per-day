@@ -13,9 +13,7 @@
 ## 函数签名
 
 ```ts
-export function hexToRgba(_input: string): string {
-  // 在这里完成实现
-}
+declare function hexToRgba(input: string): string
 ```
 
 ## 示例
@@ -25,6 +23,14 @@ hexToRgba('#08f') // 'rgba(0, 136, 255, 1)'
 hexToRgba('#f008') // 'rgba(255, 0, 0, 0.533)'
 ```
 
+### 短色值的每一位代表什么
+
+以 #f008 为例，四位各自重复一次，得到 ff、00、00、88。前三个通道是 255、0、0，最后一个字节是 136；透明度 136 / 255 按题意保留三位小数为 0.533。
+
+## 边界自测
+
+没有透明度字节时按完全不透明处理。#0000 应得到透明度 0，不能因为 0 是假值而回退成 1。五位长度或含非十六进制字符的输入应抛出 TypeError。
+
 ## 提示
 
 先将缩写字符成对重复，再每两位解析一个通道。透明度在无输入时使用 255。
@@ -33,6 +39,13 @@ hexToRgba('#f008') // 'rgba(255, 0, 0, 0.533)'
 
 解析并转换 hsl()，写往返测试比较颜色精度。
 
-## 文件说明
+## 动手练习
 
-JavaScript 的题目、测试和答案在当前目录中，TypeScript 版本见 ts/。
+在本题目录填写 `hexToRgba.js`，或在 `ts/hexToRgba.ts` 中完成 TypeScript 版本。以下命令从仓库根目录运行，分别验证两个版本。
+
+```sh
+pnpm --dir packages/problems/base exec vitest run --environment jsdom "Day 86/hexToRgba.spec.js"
+pnpm --dir packages/problems/base exec vitest run --environment jsdom "Day 86/ts/hexToRgba.spec.ts"
+```
+
+完成后可对照 `answer.js` 和 `ts/answer.ts` 查看参考实现。

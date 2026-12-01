@@ -4,22 +4,42 @@ import Reference from './answer'
 
 ## 题目描述
 
-做一个有当前数值、递增按钮和递减按钮的计数组件。
+给记分牌做两个按钮。打开时比分是 0，按一次「加 1」就多一分，按一次「减 1」就少一分。两队拉开负分时仍要显示真实数值。你要补的是组件内计数的保存和更新。
+
+<a className="practice-jump" href="#my-exercise">跳到我的练习</a>
+
+## 参考演示
+
+交替加减，观察中间的比分。
+
+<Reference />
+
+## 操作与预期结果
+
+| 操作 | 应看到的结果 | 验证的行为 |
+| --- | --- | --- |
+| 从 0 点「减 1」 | 显示 -1 | 没有把 0 当作下限 |
+| 再连续点两次「加 1」 | 依次显示 0、1 | 每一次点击都以上一次的结果为起点 |
+| 用 Tab 聚焦减分按钮，再按 Enter | 显示 0 | 原生按钮的键盘操作同样有效 |
 
 ## 接口与行为
 
 初始值为 0，两种按钮分别让当前值加 1 和减 1，显示即时更新。给按钮设置明确的名称。
 
-| 参数或状态 | 类型 | 行为 |
+| 参数或状态 | 类型或入口 | 约定 |
 | --- | --- | --- |
-| 初始状态 | 无 | 0 |
-| 递增按钮 | click | 当前值加 1 |
-| 递减按钮 | click | 当前值减 1 |
+| 当前分数 | `number` | 新实例从 0 开始，可以降到负数。 |
+| 加 1、减 1 | `click` | 每触发一次只改变一分。 |
+| 结果区 | `output` | 更新后读到当前分数。 |
 
 ## 类型定义
 
 ~~~ts
-Counter(): ReactNode
+// #region signature
+import type { ReactNode } from 'react'
+
+declare function Counter(): ReactNode
+// #endregion signature
 ~~~
 
 ## 用法示例
@@ -27,46 +47,32 @@ Counter(): ReactNode
 ### 交互状态
 
 ~~~ts
+// #region usage
 const [count, setCount] = useState(0)
-setCount(current => current + 1)
-setCount(current => current - 1)
-// 两次更新处理后，count 回到 0
+const increase = () => setCount(value => value + 1)
+const decrease = () => setCount(value => value - 1)
+// 按钮分别绑定 increase 和 decrease，结果区渲染 count。
+// #endregion usage
 ~~~
-
-### 在应用里引入
-
-~~~tsx
-import Counter from './Counter'
-
-export default function App() {
-  return <Counter />
-}
-~~~
-
-### 操作与状态变化
-
-把计数器放在购物数量或步数控制里。先点两次「加 1」，再点一次「减 1」，数值依次为 1、2、1。
 
 ## 边界条件
 
 允许负数。快速连续点击也应累计每次变化。
 
-## 测试要点
+## 实现提示
 
-初始应显示 0。从 0 点「减 1」会显示 -1。键盘聚焦按钮后按 Enter 与点击一致。
-
-## 提示
-
-React 用函数式状态更新避免读取过期的 count。Vue 两个按钮可以直接改写同一个 ref。
+两次递增连续进入同一轮更新时，用接收前值的更新函数计算下一分。
 
 ## 进阶
 
 增加重置按钮，再支持可配置的步长和上下限。
 
-## 如何练习
+## 动手练习
 
-填写 `Counter.tsx` 中标出的待实现逻辑，题目页右侧展示当前实现。测试用例放在 `Counter.spec.tsx`。
+从仓库根目录运行 `pnpm problem:react`，在右上角选择 Day 03。编辑 `Counter.tsx` 中的 TODO，在「我的练习」中按上表核对。
 
-## 参考演示
+~~~sh
+pnpm --dir packages/problems/react exec vitest run problems/03/Counter.spec.tsx
+~~~
 
-<Reference />
+测试导入练习文件。实现完成后，可在同目录的 `answer.tsx` 对照参考实现。

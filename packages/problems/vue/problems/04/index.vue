@@ -9,7 +9,7 @@ import Timeout from './Timeout.vue'
     <ProblemDescription>
       <Description />
     </ProblemDescription>
-    <ProblemAnswer>
+    <ProblemAnswer title="我的练习 · 延迟抄录" instruction="开始计时后修改文字，或在到期前取消。">
       <Timeout />
     </ProblemAnswer>
   </Problems>

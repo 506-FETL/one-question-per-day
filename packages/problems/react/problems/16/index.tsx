@@ -8,7 +8,7 @@ export default function Problem() {
       <ProblemDescription>
         <Description />
       </ProblemDescription>
-      <ProblemAnswer>
+      <ProblemAnswer title="我的练习 · 异步任务" instruction="在任务结束前隐藏子组件，再重新打开。">
         <IsMounted />
       </ProblemAnswer>
     </Problems>

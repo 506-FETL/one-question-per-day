@@ -1,0 +1,236 @@
+/* 练习和参考答案共用控件样式，布局由题目的交互方式决定。 */
+main:has(.exercise-demo) {
+  padding-top: 3.5rem;
+}
+div:has(> main .exercise-demo)::before {
+  content: "";
+  position: fixed;
+  z-index: 10;
+  inset: 0 0 auto;
+  height: 3.5rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--background);
+}
+main:has(.exercise-demo) > :is(aside, section) {
+  min-width: 0;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+}
+main:has(.exercise-demo) :is(aside, header) h1 {
+  font-size: clamp(1.35rem, 2.25vw, 1.85rem);
+  text-align: start;
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+  margin: 0 0 1rem;
+}
+main:has(.exercise-demo) aside h2 {
+  border: 0;
+  padding: 0;
+  font-size: 1.2rem;
+  margin: 1.75rem 0 0.65rem;
+}
+main:has(.exercise-demo) aside h3 { font-size: 1.05rem; }
+main:has(.exercise-demo) :is(aside, header) p { font-size: 0.98rem; }
+main:has(.exercise-demo) header p { color: var(--muted-foreground); }
+/* Day 01 的 Code 组件已在滚动容器上绘制边框。 */
+.problem-description pre:not(:where([data-slot="scroll-area"] pre)) {
+  box-sizing: border-box;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+main:has(.exercise-demo) aside :is(td, p, li) code { white-space: normal; overflow-wrap: anywhere; }
+main:has(.exercise-demo) aside :is(th, td) {
+  padding: 0.5rem;
+  vertical-align: top;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+}
+main:has(.exercise-demo) aside tr { background: transparent; border: 0; }
+main:has(.exercise-demo) aside th { background: var(--muted); font-size: 0.875rem; }
+
+.exercise-demo {
+  --demo-focus: light-dark(#335b9c, #a0bfee);
+  --demo-control: light-dark(#fafafa, #2c2c2e);
+  --demo-line: light-dark(#bfc1c4, #6f7073);
+  color-scheme: light;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+  min-width: 0;
+  padding: 1.25rem 0;
+  border-block: 1px solid var(--border);
+  color: var(--card-foreground);
+  font-size: 0.95rem;
+}
+.dark .exercise-demo { color-scheme: dark; }
+.exercise-demo button {
+  min-height: 2.2rem;
+  padding: 0.3rem 0.85rem;
+  border: 1px solid var(--demo-line);
+  border-radius: 0.3rem;
+  background: var(--demo-control);
+  color: var(--foreground);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+.exercise-demo button:enabled:hover { border-color: var(--muted-foreground); background: var(--muted); }
+.exercise-demo button:active:enabled { background: var(--border); }
+.exercise-demo button:disabled { color: var(--muted-foreground); opacity: 0.55; cursor: default; }
+.exercise-demo :is(button, input):focus-visible {
+  outline: 2px solid var(--demo-focus);
+  outline-offset: 2px;
+}
+.exercise-demo label, label.exercise-demo {
+  display: grid;
+  justify-items: start;
+  gap: 0.35rem;
+  flex: 1 1 100%;
+  color: var(--foreground);
+  font-weight: 550;
+}
+.exercise-demo input {
+  box-sizing: border-box;
+  width: min(100%, 24rem);
+  min-width: 0;
+  min-height: 2.35rem;
+  border: 1px solid var(--demo-line);
+  border-radius: 0.3rem;
+  background: var(--background);
+  color: var(--foreground);
+  padding: 0.35rem 0.65rem;
+  font: inherit;
+  font-weight: 400;
+}
+.exercise-demo :is(p, output, [aria-live]) {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--foreground);
+  overflow-wrap: anywhere;
+  font-size: inherit;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+}
+.exercise-demo .exercise-readout {
+  flex: 1 1 100%;
+  display: grid;
+  grid-template-columns: minmax(4.5rem, auto) 1fr;
+  align-items: baseline;
+  gap: 0.85rem;
+  margin-top: 0.45rem;
+}
+.exercise-readout > span, .field-reading > span { color: var(--muted-foreground); font-size: 0.86rem; }
+.exercise-counter {
+  display: inline-flex;
+  width: fit-content;
+  max-width: 100%;
+  flex-wrap: nowrap;
+  gap: 0;
+  padding: 0;
+  overflow: visible;
+  border: 1px solid var(--demo-line);
+  border-radius: 0.35rem;
+}
+.exercise-counter button {
+  align-self: stretch;
+  border: 0;
+  background: var(--demo-control);
+  padding-inline: 0.9rem;
+}
+.exercise-demo.exercise-counter output {
+  flex: none;
+  min-width: 4ch;
+  padding: 0.4rem;
+  border-inline: 1px solid var(--demo-line);
+  text-align: center;
+  font: 550 1.25rem/1.35 ui-monospace, monospace;
+}
+.exercise-hover, .exercise-demo .outside-target {
+  display: grid;
+  place-items: center;
+  min-height: 5rem;
+  text-align: center;
+  padding: 1rem;
+  border: 1px dashed var(--demo-line);
+  border-radius: 0.3rem;
+  color: var(--muted-foreground);
+}
+.exercise-hover[data-hovered="true"] {
+  border-style: solid;
+  border-color: var(--demo-focus);
+  color: var(--demo-focus);
+  background: var(--muted);
+}
+.exercise-toggle, label.exercise-demo { padding: 0.35rem 0; border: 0; }
+.exercise-toggle button[aria-pressed] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  position: relative;
+  padding-inline: 0;
+  border: 0;
+  background: transparent;
+}
+.exercise-toggle button[aria-pressed]::before {
+  content: "";
+  width: 2.1rem;
+  height: 1.25rem;
+  border-radius: 1rem;
+  background: var(--muted-foreground);
+}
+.exercise-toggle button[aria-pressed]::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0.17rem;
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 50%;
+  background: white;
+}
+.exercise-toggle button[aria-pressed="true"]::before { background: #326a4b; }
+.exercise-toggle button[aria-pressed="true"]::after { inset-inline-start: 1.02rem; }
+.exercise-toggle button[aria-pressed]:enabled:hover { background: transparent; text-decoration: underline; }
+.exercise-phone input { max-width: 19ch; font-family: ui-monospace, monospace; letter-spacing: 0.045em; }
+.exercise-demo .focus-fields, .exercise-demo .inside-target {
+  box-sizing: border-box;
+  display: grid;
+  flex-basis: 100%;
+  min-width: 0;
+  gap: 0.75rem;
+  padding: 0.85rem;
+  border: 1px solid var(--demo-line);
+  border-radius: 0.3rem;
+}
+.exercise-demo .focus-fields { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); }
+.exercise-demo .focus-fields:focus-within { border-color: var(--demo-focus); }
+.exercise-demo .inside-target { justify-items: start; }
+.exercise-demo .inside-target:has([aria-expanded="true"]) { background: var(--muted); }
+.exercise-demo .outside-target { flex-basis: 100%; cursor: pointer; }
+.exercise-demo .field-reading {
+  flex: 1 1 100%;
+  display: grid;
+  grid-template-columns: 6rem 1fr;
+  align-items: baseline;
+  padding-block: 0.4rem;
+  border-top: 1px solid var(--border);
+}
+.exercise-demo .field-reading output, .exercise-array output { font-family: ui-monospace, monospace; }
+.exercise-request button[aria-pressed="true"] {
+  color: var(--primary-foreground, var(--background));
+  background: var(--foreground);
+  border-color: var(--foreground);
+}
+.exercise-request [data-failed="true"] { color: light-dark(#9d382c, #ffb0a1); }
+.practice-jump { display: none; }
+@media (min-width: 768px) {
+  main:has(.exercise-demo) > :is(aside, section) { height: calc(100dvh - 3.5rem); top: 3.5rem; }
+}
+@media (max-width: 767px) {
+  .practice-jump { display: inline-block; color: var(--foreground); text-decoration: underline; }
+  #my-exercise { scroll-margin-top: 4rem; }
+  main:has(.exercise-demo) aside { overflow: visible; }
+  .exercise-demo button, .exercise-demo input { min-height: 2.75rem; }
+}

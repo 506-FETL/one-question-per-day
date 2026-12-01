@@ -14,3 +14,11 @@ it('按任意一条条件过滤，并保持输入不变', () => {
   expect(excludeItems(rows, [])).toEqual(rows)
   expect(rows).toHaveLength(3)
 })
+
+it('内容相同的对象值只按引用匹配', () => {
+  const tag = { id: 7 }
+  const rows = [{ tag }, { tag: { id: 7 } }]
+  const result = excludeItems(rows, [{ k: 'tag', v: tag }])
+  expect(result).toHaveLength(1)
+  expect(result[0]).toBe(rows[1])
+})

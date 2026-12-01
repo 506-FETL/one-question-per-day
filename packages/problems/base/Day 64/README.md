@@ -17,10 +17,7 @@ interface Spy {
   calls: unknown[][]
   restore: () => void
 }
-
-export function spyOn<T extends object>(_target: T, _key: keyof T): Spy {
-  // 在这里完成实现
-}
+declare function spyOn<T extends object>(target: T, key: keyof T): Spy
 ```
 
 ## 示例
@@ -35,6 +32,14 @@ meter.add(3) // 9
 spy.calls // [[4]]
 ```
 
+### 监听方法但保留原有行为
+
+给 meter.add 装上记录器后调用 add(4)，调用记录增加一条 [4]，meter.value 仍从 2 增为 6。restore 后再次调用 add(3)，计数值变为 9，旧记录停在一条。
+
+## 边界自测
+
+若方法来自原型，恢复时应撤掉刚加在对象上的包装，从而继续沿原型寻找方法。让原方法抛错时，也应记录这次参数并把同一个错误交还调用方。
+
 ## 提示
 
 保存原属性描述符，再用转发函数记录参数。需要区分对象自己的方法与原型方法。
@@ -43,6 +48,13 @@ spy.calls // [[4]]
 
 额外记录每次执行的返回值与异常，并支持对 getter 调用做观察。
 
-## 文件说明
+## 动手练习
 
-JavaScript 的题目、测试和答案在当前目录中，TypeScript 版本见 ts/。
+在本题目录填写 `spyOn.js`，或在 `ts/spyOn.ts` 中完成 TypeScript 版本。以下命令从仓库根目录运行，分别验证两个版本。
+
+```sh
+pnpm --dir packages/problems/base exec vitest run --environment jsdom "Day 64/spyOn.spec.js"
+pnpm --dir packages/problems/base exec vitest run --environment jsdom "Day 64/ts/spyOn.spec.ts"
+```
+
+完成后可对照 `answer.js` 和 `ts/answer.ts` 查看参考实现。

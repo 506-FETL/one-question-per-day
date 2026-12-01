@@ -16,3 +16,15 @@ it('记录参数并恢复原方法', () => {
   spy.restore()
   expect(meter.add).toBe(original)
 })
+
+it('恢复继承的方法时删除临时自有属性', () => {
+  class Meter {
+    read() { return 3 }
+  }
+  const meter = new Meter()
+  const spy = spyOn(meter, 'read')
+  expect(meter.read()).toBe(3)
+  spy.restore()
+  expect(Object.hasOwn(meter, 'read')).toBe(false)
+  expect(meter.read).toBe(Meter.prototype.read)
+})

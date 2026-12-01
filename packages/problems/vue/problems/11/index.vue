@@ -9,7 +9,7 @@ import Description from './README.md'
     <ProblemDescription>
       <Description />
     </ProblemDescription>
-    <ProblemAnswer>
+    <ProblemAnswer title="我的练习 · 挂载与清理记录" instruction="显示、隐藏子组件两次，按顺序读日志。">
       <EffectOnce />
     </ProblemAnswer>
   </Problems>

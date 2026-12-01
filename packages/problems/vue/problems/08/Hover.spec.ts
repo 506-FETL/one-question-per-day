@@ -3,7 +3,7 @@ import { expect, it } from 'vitest'
 import { nextTick } from 'vue'
 import Hover from './Hover.vue'
 
-it('满足题面中示例的交互行为', async () => {
+it('进入与离开分别切换指针状态', async () => {
   const wrapper = mount(Hover, { attachTo: document.body })
   try {
     await nextTick()

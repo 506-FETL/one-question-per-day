@@ -5,5 +5,5 @@ export function useHover<T extends HTMLElement>() {
 
 export default function HoverExample() {
   const [ref, hovered] = useHover<HTMLDivElement>()
-  return <div ref={ref} className="rounded border p-8">{hovered ? '已悬停' : '将指针移入这里'}</div>
+  return <div ref={ref} className="exercise-demo exercise-hover" data-hovered={hovered}>{hovered ? '已悬停' : '将指针移入这里'}</div>
 }

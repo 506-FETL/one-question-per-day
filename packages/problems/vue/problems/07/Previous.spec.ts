@@ -2,7 +2,7 @@ import { mount } from '@vue/test-utils'
 import { expect, it } from 'vitest'
 import Previous from './Previous.vue'
 
-it('满足题面中示例的交互行为', async () => {
+it('更新后可以读到旧值零', async () => {
   const wrapper = mount(Previous, { attachTo: document.body })
   try {
     await wrapper.find('button').trigger('click')

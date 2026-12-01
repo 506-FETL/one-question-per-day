@@ -8,3 +8,10 @@ it('沿修改路径复制并复用其他分支', () => {
   expect(result.b).toBe(value.b)
   expect(value.a).toEqual([1])
 })
+
+it('命令可以写入假值并保留不相关的字段', () => {
+  const original = { visible: true, value: 3 }
+  expect(update(original, { visible: { $set: false }, value: { $apply: (n: number) => n * 2 } }))
+    .toEqual({ visible: false, value: 6 })
+  expect(original).toEqual({ visible: true, value: 3 })
+})

@@ -4,21 +4,40 @@ import Reference from './answer'
 
 ## 题目描述
 
-封装一次性的挂载副作用，例如注册监听或启动计时。
+子组件挂载时建立一份资源，移除时释放它。练习用「挂载」和「清理」两种日志代替真实订阅，便于核对每次建立是否都找得到对应的释放。
+
+<a className="practice-jump" href="#my-exercise">跳到我的练习</a>
+
+## 参考演示
+
+显示、隐藏子组件两次，按顺序读日志。
+
+<Reference />
+
+## 操作与预期结果
+
+| 操作 | 应看到的结果 | 验证的行为 |
+| --- | --- | --- |
+| 首次进入 | 子组件隐藏，日志尚为空 | 建立父组件不会分配子组件资源 |
+| 点「切换子组件」显示，再点一次隐藏 | 记录中每次挂载都能找到对应清理 | 子组件消失后没有活动资源 |
+| 再次显示子组件 | 末尾出现新的挂载记录 | 新实例拥有自己的一份资源 |
 
 ## 接口与行为
 
 接收一个回调，可返回清理函数。组件的普通状态更新不重启副作用。
 
-| 参数或状态 | 类型 | 行为 |
+| 参数或状态 | 类型或入口 | 约定 |
 | --- | --- | --- |
-| setup | `() => void` 或返回清理函数 | 建立计时器、监听或订阅 |
-| 清理 | `() => void` | 组件卸载前释放本次建立的资源 |
+| setup | `() => void 或返回清理函数` | 在子组件挂载后调用一次，开发环境的挂载检查见实现提示。 |
+| 清理函数 | `() => void` | 当前实例释放时执行，与建立资源的那次调用对应。 |
+| 重复渲染 | `同一实例` | 普通更新不重复登记资源。 |
 
 ## 类型定义
 
 ~~~ts
-useEffectOnce(effect: () => void | (() => void)): void
+// #region signature
+declare function useEffectOnce(effect: () => void | (() => void)): void
+// #endregion signature
 ~~~
 
 ## 用法示例
@@ -26,46 +45,33 @@ useEffectOnce(effect: () => void | (() => void)): void
 ### 注册和清理资源
 
 ~~~ts
+// #region usage
+const handleKeydown = (event: KeyboardEvent) => console.log(event.key)
 useEffectOnce(() => {
   document.addEventListener('keydown', handleKeydown)
   return () => document.removeEventListener('keydown', handleKeydown)
 })
+// #endregion usage
 ~~~
-
-### 在应用里引入
-
-~~~tsx
-import EffectOnce from './EffectOnce'
-
-export default function App() {
-  return <EffectOnce />
-}
-~~~
-
-### 操作与状态变化
-
-点击「切换子组件」让子组件挂载，记录中出现「挂载」。再次点击卸载，随后增加「清理」。演示用来检查一次注册对应一次释放。
 
 ## 边界条件
 
-每个实例独立运行。React 严格模式会额外检查一次副作用的建立和清理。
+组件实例各自管理资源。连续显示、隐藏两轮后，每份已经建立的资源都应被释放。
 
-## 测试要点
+## 实现提示
 
-父组件重新渲染不重新注册。测试严格模式时，React 可能额外检查一次建立和清理，但不能累积重复监听。
-
-## 提示
-
-建立和释放资源必须成对。React 即使只声明挂载效果，也需要正确处理严格模式对清理流程的检查。
+本练习站启用了 StrictMode。开发预览首次显示子组件时能看到「挂载、清理、挂载」，隐藏后再加一次「清理」；生产构建的一次显示和隐藏各记一条。
 
 ## 进阶
 
 综合测试事件监听、计时器和订阅三种资源，确认卸载后没有残留。
 
-## 如何练习
+## 动手练习
 
-填写 `EffectOnce.tsx` 中标出的待实现逻辑，题目页右侧展示当前实现。测试用例放在 `EffectOnce.spec.tsx`。
+从仓库根目录运行 `pnpm problem:react`，在右上角选择 Day 11。编辑 `EffectOnce.tsx` 中的 TODO，在「我的练习」中按上表核对。
 
-## 参考演示
+~~~sh
+pnpm --dir packages/problems/react exec vitest run problems/11/EffectOnce.spec.tsx
+~~~
 
-<Reference />
+测试导入练习文件。实现完成后，可在同目录的 `answer.tsx` 对照参考实现。

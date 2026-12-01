@@ -18,3 +18,21 @@ it('只执行静默前的最后一次调用', () => {
     vi.useRealTimers()
   }
 })
+
+it('静默期结束后的输入可以开启新一轮', () => {
+  vi.useFakeTimers()
+  try {
+    const seen = vi.fn()
+    const run = debounce(seen, 100)
+    run('cat')
+    vi.advanceTimersByTime(100)
+    run('dog')
+    vi.advanceTimersByTime(99)
+    expect(seen.mock.calls).toEqual([['cat']])
+    vi.advanceTimersByTime(1)
+    expect(seen.mock.calls).toEqual([['cat'], ['dog']])
+  }
+  finally {
+    vi.useRealTimers()
+  }
+})

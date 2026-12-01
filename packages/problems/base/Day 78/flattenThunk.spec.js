@@ -1,4 +1,4 @@
-import { expect, it } from 'vitest'
+import { expect, it, vi } from 'vitest'
 import { flattenThunk } from './flattenThunk'
 
 it('一直执行到得到普通值', async () => {
@@ -9,4 +9,19 @@ it('一直执行到得到普通值', async () => {
     )
   })
   expect(result).toBe(42)
+})
+
+it('内层失败后忽略重复交付', async () => {
+  const done = vi.fn()
+  const error = new Error('中断')
+  await new Promise((resolve) => {
+    flattenThunk(next => next(null, (inner) => {
+      inner(error)
+      inner(null, 3)
+    }))((reason, value) => {
+      done(reason, value)
+      resolve()
+    })
+  })
+  expect(done.mock.calls).toEqual([[error, undefined]])
 })

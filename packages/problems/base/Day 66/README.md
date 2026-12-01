@@ -13,9 +13,7 @@
 ## 函数签名
 
 ```ts
-export function bubbleSort(_values: number[]): number[] {
-  // 在这里完成实现
-}
+declare function bubbleSort(values: number[]): number[]
 ```
 
 ## 示例
@@ -26,6 +24,14 @@ bubbleSort(values) // [-1, 2, 2, 4]
 values // [-1, 2, 2, 4]，已经原地修改
 ```
 
+### 一轮交换确定一个末位
+
+从 [4, 2, 2, -1] 开始，第一轮中 4 依次越过 2、2、-1，数组变成 [2, 2, -1, 4]。下一轮无需再比较已就位的 4。
+
+## 边界自测
+
+对已经升序的数组应能在一轮无交换后结束。比较相等的邻居时保留顺序；调用前保存数组引用，结束后用 === 检查返回值指向同一数组。
+
 ## 提示
 
 每次内层比较后一项，把较大的值逐步推到右边界。下一轮缩短右边界。
@@ -34,6 +40,13 @@ values // [-1, 2, 2, 4]，已经原地修改
 
 使用对象和比较器验证稳定性，比较接近有序与逆序输入的比较次数。
 
-## 文件说明
+## 动手练习
 
-JavaScript 的题目、测试和答案在当前目录中，TypeScript 版本见 ts/。
+在本题目录填写 `bubbleSort.js`，或在 `ts/bubbleSort.ts` 中完成 TypeScript 版本。以下命令从仓库根目录运行，分别验证两个版本。
+
+```sh
+pnpm --dir packages/problems/base exec vitest run --environment jsdom "Day 66/bubbleSort.spec.js"
+pnpm --dir packages/problems/base exec vitest run --environment jsdom "Day 66/ts/bubbleSort.spec.ts"
+```
+
+完成后可对照 `answer.js` 和 `ts/answer.ts` 查看参考实现。

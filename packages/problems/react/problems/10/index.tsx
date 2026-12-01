@@ -8,7 +8,7 @@ export default function Problem() {
       <ProblemDescription>
         <Description />
       </ProblemDescription>
-      <ProblemAnswer>
+      <ProblemAnswer title="我的练习 · 搜索词预览" instruction="连续输入几个字，再停下观察结果。">
         <Debounce />
       </ProblemAnswer>
     </Problems>

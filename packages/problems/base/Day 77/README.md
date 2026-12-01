@@ -16,10 +16,7 @@
 interface ConstructorLike {
   prototype: object
 }
-
-export function inherit(_child: ConstructorLike, _parent: ConstructorLike): void {
-  // 在这里完成实现
-}
+declare function inherit(child: ConstructorLike, parent: ConstructorLike): void
 ```
 
 ## 示例
@@ -36,6 +33,14 @@ child.own() // '子级'
 child instanceof Parent // true
 ```
 
+### 静态方法和实例方法各走哪条链
+
+new Child() 通过 Child.prototype 寻找父实例方法。Child 自己读取静态成员时则直接沿构造函数的原型查找。这是两次独立的属性查找，需要两条连接。
+
+## 边界自测
+
+在建立继承前先保存 Child.prototype 的引用，并给它加一个方法。连接后引用和方法均须保留；给父构造器加调用计数，建立连接这一步不应使计数增加。
+
 ## 提示
 
 分别观察 Child 和 Child.prototype 各自的原型链，它们承担不同的查找职责。
@@ -44,6 +49,13 @@ child instanceof Parent // true
 
 只用早期浏览器可用的 API 复制需要的静态属性，分析复制与实时继承的区别。
 
-## 文件说明
+## 动手练习
 
-JavaScript 的题目、测试和答案在当前目录中，TypeScript 版本见 ts/。
+在本题目录填写 `inherit.js`，或在 `ts/inherit.ts` 中完成 TypeScript 版本。以下命令从仓库根目录运行，分别验证两个版本。
+
+```sh
+pnpm --dir packages/problems/base exec vitest run --environment jsdom "Day 77/inherit.spec.js"
+pnpm --dir packages/problems/base exec vitest run --environment jsdom "Day 77/ts/inherit.spec.ts"
+```
+
+完成后可对照 `answer.js` 和 `ts/answer.ts` 查看参考实现。

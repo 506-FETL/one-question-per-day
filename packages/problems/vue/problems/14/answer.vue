@@ -18,9 +18,12 @@ const { value, push, removeByIndex } = useArray([2, 6, 9])
 </script>
 
 <template>
-  <section>
+  <section class="exercise-demo exercise-array">
     <button type="button" @click="push(5)">添加 5</button>
     <button type="button" @click="removeByIndex(1)">删除第二项</button>
-    <output>{{ value.join('、') }}</output>
+    <div class="exercise-readout">
+      <span>当前列表</span>
+      <output>{{ value.join('、') }}</output>
+    </div>
   </section>
 </template>

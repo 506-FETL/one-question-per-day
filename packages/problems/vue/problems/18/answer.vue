@@ -18,8 +18,9 @@ useUpdateEffect(count, (value) => {
 </script>
 
 <template>
-  <section>
+  <section class="exercise-demo">
     <button type="button" @click="count++">加 1</button>
-    <output>{{ message }}</output>
+    <span>当前数量：{{ count }}</span>
+    <output>{{ message || '尚无更新记录' }}</output>
   </section>
 </template>

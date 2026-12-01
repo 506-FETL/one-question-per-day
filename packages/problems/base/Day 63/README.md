@@ -13,9 +13,7 @@
 ## 函数签名
 
 ```ts
-export function binarySearch(_values: readonly number[], _target: number): number {
-  // 在这里完成实现
-}
+declare function binarySearch(values: readonly number[], target: number): number
 ```
 
 ## 示例
@@ -26,6 +24,14 @@ binarySearch([2, 5, 9, 17], 8) // -1
 binarySearch([], 2) // -1
 ```
 
+### 窗口里还有没有目标
+
+在 [2, 5, 9, 17] 中寻找 8，看到 5 后可舍弃它及左侧，看到 9 后可舍弃它及右侧。最后上下界错开说明没有命中，不能返回最接近的 9。
+
+## 边界自测
+
+用只有一个元素的数组分别查找该值、较小值和较大值。应依次得到 0、-1、-1。检查最后剩下的一个位置能发现把闭区间误写成开区间的问题。
+
 ## 提示
 
 比较中点后只保留可能包含目标的那半边。区间每轮至少缩小一个位置。
@@ -34,6 +40,13 @@ binarySearch([], 2) // -1
 
 支持自定义比较器，从对象列表中按指定字段查找对应元素。
 
-## 文件说明
+## 动手练习
 
-JavaScript 的题目、测试和答案在当前目录中，TypeScript 版本见 ts/。
+在本题目录填写 `binarySearch.js`，或在 `ts/binarySearch.ts` 中完成 TypeScript 版本。以下命令从仓库根目录运行，分别验证两个版本。
+
+```sh
+pnpm --dir packages/problems/base exec vitest run --environment jsdom "Day 63/binarySearch.spec.js"
+pnpm --dir packages/problems/base exec vitest run --environment jsdom "Day 63/ts/binarySearch.spec.ts"
+```
+
+完成后可对照 `answer.js` 和 `ts/answer.ts` 查看参考实现。

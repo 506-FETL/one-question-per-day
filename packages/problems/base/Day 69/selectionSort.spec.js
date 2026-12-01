@@ -6,3 +6,9 @@ it('按升序原地排列', () => {
   expect(selectionSort(data)).toBe(data)
   expect(data).toEqual([-3, 0, 4, 6])
 })
+
+it('每轮最小项已经就位时保持原序', () => {
+  const values = [-2, 0, 8]
+  expect(selectionSort(values)).toBe(values)
+  expect(values).toEqual([-2, 0, 8])
+})

@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
+@import '../exercise-demo.css';
 
 @font-face {
   font-family: 'Dank Mono';

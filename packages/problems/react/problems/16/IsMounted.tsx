@@ -25,7 +25,7 @@ function DeferredUpdate() {
 export default function MountedExample() {
   const [visible, setVisible] = useState(true)
   return (
-    <section>
+    <section className="exercise-demo">
       <button type="button" onClick={() => setVisible(value => !value)}>切换子组件</button>
       {visible && <DeferredUpdate />}
     </section>

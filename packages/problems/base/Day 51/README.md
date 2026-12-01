@@ -15,9 +15,7 @@ destination[i] 表示第 i 个元素要移到的位置，destination 为完整�
 ## 函数签名
 
 ```ts
-export function reorder<T>(values: T[], destination: number[]): T[] {
-  // 在这里完成实现
-}
+declare function reorder<T>(values: T[], destination: number[]): T[]
 ```
 
 ## 示例
@@ -31,6 +29,14 @@ letters // ['b', 'c', 'a']，原数组已改变
 target // [0, 1, 2]
 ```
 
+### 目标下标是写入位置
+
+原下标 0 的 a 要去位置 2，原下标 1 的 b 去位置 0，原下标 2 的 c 去位置 1，所以读回的是 b、c、a。按目标数组逐项读取源值会得到相反的排列。
+
+## 边界自测
+
+输入保证目标数组恰好是 0 到 n−1 的排列。交换完成时目的数组应恢复为顺序下标；若一项本来就在最终位置，必须能直接越过。
+
 ## 提示
 
 把每个目标下标视为从当前索引指向下一索引的边。交换值的同时更新指令，每次交换至少固定一个位置。
@@ -39,8 +45,13 @@ target // [0, 1, 2]
 
 在目标下标数组只读时设计另一种方法，比较额外空间与修改次数。
 
-## 文件说明
+## 动手练习
 
-- JavaScript 练习填写 `reorder.js`，运行 `reorder.spec.js`。
-- TypeScript 练习填写 `ts/reorder.ts`，运行 `ts/reorder.spec.ts`。
-- 参考实现放在两个版本各自的 `answer` 文件中。
+在本题目录填写 `reorder.js`，或在 `ts/reorder.ts` 中完成 TypeScript 版本。以下命令从仓库根目录运行，分别验证两个版本。
+
+```sh
+pnpm --dir packages/problems/base exec vitest run --environment jsdom "Day 51/reorder.spec.js"
+pnpm --dir packages/problems/base exec vitest run --environment jsdom "Day 51/ts/reorder.spec.ts"
+```
+
+完成后可对照 `answer.js` 和 `ts/answer.ts` 查看参考实现。

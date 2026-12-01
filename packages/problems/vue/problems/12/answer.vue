@@ -18,8 +18,8 @@ function handleInput(event: Event) {
 </script>
 
 <template>
-  <label>
+  <label class="exercise-demo exercise-phone">
     电话号码
-    <input inputmode="numeric" type="tel" :value="phone" @input="handleInput">
+    <input inputmode="numeric" type="tel" placeholder="(416)728-9031" :value="phone" @input="handleInput">
   </label>
 </template>

@@ -13,14 +13,11 @@
 ## 函数签名
 
 ```ts
-export interface ListNode<T> {
+interface ListNode<T> {
   value: T
   next: ListNode<T> | null
 }
-
-export function reverseList<T>(_head: ListNode<T> | null): ListNode<T> | null {
-  // 在这里完成实现
-}
+declare function reverseList<T>(head: ListNode<T> | null): ListNode<T> | null
 ```
 
 ## 示例
@@ -34,6 +31,14 @@ result.next === first // true
 first.next // null
 ```
 
+### 反转的是连接方向
+
+把三个已有节点记作 A → B → C。处理 A 时须先记住原来的 B，再令 A.next 指向 null。最后返回 C，沿 next 得到的应依次是原来的 C、B、A。
+
+## 边界自测
+
+若只重排节点中的 value，外部持有的 A 仍是表头，这不符合题意。测试应同时看对象引用与 next 指向，单节点反转后仍是它自己。
+
 ## 提示
 
 更改当前节点的 next 之前，先保存它原来的下一个节点。用另一个变量记录已反转部分的头。
@@ -42,6 +47,13 @@ first.next // null
 
 只反转指定位置范围内的节点，并保留区间两侧的连接。
 
-## 文件说明
+## 动手练习
 
-JavaScript 的题目、测试和答案在当前目录中，TypeScript 版本见 ts/。
+在本题目录填写 `reverseList.js`，或在 `ts/reverseList.ts` 中完成 TypeScript 版本。以下命令从仓库根目录运行，分别验证两个版本。
+
+```sh
+pnpm --dir packages/problems/base exec vitest run --environment jsdom "Day 72/reverseList.spec.js"
+pnpm --dir packages/problems/base exec vitest run --environment jsdom "Day 72/ts/reverseList.spec.ts"
+```
+
+完成后可对照 `answer.js` 和 `ts/answer.ts` 查看参考实现。

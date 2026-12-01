@@ -9,3 +9,13 @@ it('按游标顺序合并分页结果，并检测循环', async () => {
     .rejects
     .toThrow('分页游标重复')
 })
+
+it('空白中间页继续跟随游标', async () => {
+  const seen = []
+  const values = await pollPages(async (cursor) => {
+    seen.push(cursor)
+    return cursor === null ? { values: [], next: '尾页' } : { values: [9], next: null }
+  })
+  expect(values).toEqual([9])
+  expect(seen).toEqual([null, '尾页'])
+})

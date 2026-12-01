@@ -10,3 +10,8 @@ it('比较嵌套值，并在循环中终止', () => {
   right.n = 5
   expect(deepEqual(left, right)).toBe(false)
 })
+
+it('空槽和显式 undefined 拥有不同的自有键', () => {
+  expect(deepEqual(Array.from({ length: 1 }), new Array(1))).toBe(false)
+  expect(deepEqual(Number.NaN, Number.NaN)).toBe(true)
+})

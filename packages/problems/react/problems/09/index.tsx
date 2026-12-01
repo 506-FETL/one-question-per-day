@@ -8,7 +8,7 @@ export default function Problem() {
       <ProblemDescription>
         <Description />
       </ProblemDescription>
-      <ProblemAnswer>
+      <ProblemAnswer title="我的练习 · 通知开关" instruction="切换通知，核对按钮文字与开关位置。">
         <Toggle />
       </ProblemAnswer>
     </Problems>

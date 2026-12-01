@@ -11,7 +11,7 @@ const isFirstRender = () => !hasMounted
 </script>
 
 <template>
-  <section>
+  <section class="exercise-demo">
     <p>{{ isFirstRender() ? '首次' : '已更新' }}</p>
     <button type="button" @click="count++">更新（{{ count }}）</button>
   </section>

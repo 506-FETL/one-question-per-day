@@ -16,12 +16,8 @@
 
 ```ts
 type Done<T> = (error: unknown, value?: T) => void
-
 type Task<I, O> = (done: Done<O>, input: I) => void
-
-export function race<I, O>(tasks: readonly Task<I, O>[]): (done: Done<O>, initial: I) => void {
-  // 在这里完成实现
-}
+declare function race<I, O>(tasks: readonly Task<I, O>[]): (done: Done<O>, initial: I) => void
 ```
 
 ## 示例
@@ -35,6 +31,14 @@ run((error, value) => console.log(error, value))
 // null '快'
 ```
 
+### 第一个回调可能是错误
+
+启动慢任务和快任务后，先调用 done 的一方决定整个结果。若快任务交付错误，慢任务之后即便成功，最终回调也不会重新变成成功。
+
+## 边界自测
+
+让任务先回调一个值，随后抛出异常或再次回调。调用方只能收到首次结果。传入空列表时没有任何竞争者，最终回调应保持未调用。
+
 ## 提示
 
 所有任务可以复用一个最终回调包装器。第一次通知时关闭入口，其余通知直接忽略。
@@ -43,8 +47,13 @@ run((error, value) => console.log(error, value))
 
 给任务增加取消接口，在有获胜者时收回不再需要的其他请求。
 
-## 文件说明
+## 动手练习
 
-- JavaScript 练习填写 `race.js`，运行 `race.spec.js`。
-- TypeScript 练习填写 `ts/race.ts`，运行 `ts/race.spec.ts`。
-- 参考实现放在两个版本各自的 `answer` 文件中。
+在本题目录填写 `race.js`，或在 `ts/race.ts` 中完成 TypeScript 版本。以下命令从仓库根目录运行，分别验证两个版本。
+
+```sh
+pnpm --dir packages/problems/base exec vitest run --environment jsdom "Day 57/race.spec.js"
+pnpm --dir packages/problems/base exec vitest run --environment jsdom "Day 57/ts/race.spec.ts"
+```
+
+完成后可对照 `answer.js` 和 `ts/answer.ts` 查看参考实现。

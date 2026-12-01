@@ -2,7 +2,7 @@ import { mount } from '@vue/test-utils'
 import { expect, it, vi } from 'vitest'
 import Debounce from './Debounce.vue'
 
-it('满足题面中示例的交互行为', async () => {
+it('静默期结束前保留上次发布值', async () => {
   const wrapper = mount(Debounce, { attachTo: document.body })
   try {
     await wrapper.find('input').setValue('abc')

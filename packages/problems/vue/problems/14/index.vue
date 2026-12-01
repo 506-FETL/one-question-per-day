@@ -9,7 +9,7 @@ import Description from './README.md'
     <ProblemDescription>
       <Description />
     </ProblemDescription>
-    <ProblemAnswer>
+    <ProblemAnswer title="我的练习 · 列表编辑" instruction="追加数字或删除第二项，对照列表顺序。">
       <ArrayState />
     </ProblemAnswer>
   </Problems>

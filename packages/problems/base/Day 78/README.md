@@ -14,10 +14,7 @@
 
 ```ts
 type Thunk<T> = (done: (error: unknown, result?: T | Thunk<T>) => void) => void
-
-export function flattenThunk<T>(_start: Thunk<T>): (done: (error: unknown, value?: T) => void) => void {
-  // 在这里完成实现
-}
+declare function flattenThunk<T>(start: Thunk<T>): (done: (error: unknown, value?: T) => void) => void
 ```
 
 ## 示例
@@ -28,6 +25,14 @@ flattenThunk(task)((error, value) => console.log(error, value))
 // null 42
 ```
 
+### 怎样识别一层惰性任务
+
+第一层调用 done(null, inner) 交付的是函数，还没拿到最终值。继续执行 inner，当它交付 42 时，外部最终回调才收到 null 和 42。每一层都可能稍后才回调。
+
+## 边界自测
+
+让内层先交付错误，再交付一个数字。最终回调只能收到这一次错误。大量同步嵌套任务也应能完成，可借助微任务把后续工作移出当前调用栈。
+
 ## 提示
 
 统一用错误优先的回调分流。值仍是函数时继续运行下一层，借助微任务避免深层同步链占满调用栈。
@@ -36,6 +41,13 @@ flattenThunk(task)((error, value) => console.log(error, value))
 
 增加可取消的执行器，并考虑如何识别返回自身的任务。
 
-## 文件说明
+## 动手练习
 
-JavaScript 的题目、测试和答案在当前目录中，TypeScript 版本见 ts/。
+在本题目录填写 `flattenThunk.js`，或在 `ts/flattenThunk.ts` 中完成 TypeScript 版本。以下命令从仓库根目录运行，分别验证两个版本。
+
+```sh
+pnpm --dir packages/problems/base exec vitest run --environment jsdom "Day 78/flattenThunk.spec.js"
+pnpm --dir packages/problems/base exec vitest run --environment jsdom "Day 78/ts/flattenThunk.spec.ts"
+```
+
+完成后可对照 `answer.js` 和 `ts/answer.ts` 查看参考实现。

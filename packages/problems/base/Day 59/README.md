@@ -15,9 +15,7 @@
 ## 函数签名
 
 ```ts
-export function allSettled<T>(iterable: Iterable<T>): Promise<PromiseSettledResult<Awaited<T>>[]> {
-  // 在这里完成实现
-}
+declare function allSettled<T>(iterable: Iterable<T>): Promise<PromiseSettledResult<Awaited<T>>[]>
 ```
 
 ## 示例
@@ -30,6 +28,14 @@ await allSettled([Promise.reject('不可达'), 8])
 // ]
 ```
 
+### 把失败当作一条结果记录
+
+第一个请求拒绝时，结果的第 0 项写入 status 和 reason；第二项为普通数值 8，记录 status 和 value。只要输入任务都已结束，就可正常返回整个记录数组。
+
+## 边界自测
+
+即使两个输入都拒绝，调用方的 await 也应得到两条 rejected 记录。记录按输入顺序排列，失败记录没有 value 字段，成功记录没有 reason 字段。
+
 ## 提示
 
 为每项 Promise 的成功和失败建立不同的记录。把拒绝理由也包装为一个成功产生的记录，再按顺序聚合。
@@ -38,8 +44,13 @@ await allSettled([Promise.reject('不可达'), 8])
 
 设计一个 TypeScript 元组类型，让每个输入位置保留自身 fulfilled 的值类型。
 
-## 文件说明
+## 动手练习
 
-- JavaScript 练习填写 `allSettled.js`，运行 `allSettled.spec.js`。
-- TypeScript 练习填写 `ts/allSettled.ts`，运行 `ts/allSettled.spec.ts`。
-- 参考实现放在两个版本各自的 `answer` 文件中。
+在本题目录填写 `allSettled.js`，或在 `ts/allSettled.ts` 中完成 TypeScript 版本。以下命令从仓库根目录运行，分别验证两个版本。
+
+```sh
+pnpm --dir packages/problems/base exec vitest run --environment jsdom "Day 59/allSettled.spec.js"
+pnpm --dir packages/problems/base exec vitest run --environment jsdom "Day 59/ts/allSettled.spec.ts"
+```
+
+完成后可对照 `answer.js` 和 `ts/answer.ts` 查看参考实现。

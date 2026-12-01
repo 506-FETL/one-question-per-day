@@ -13,11 +13,10 @@
 ## 函数签名
 
 ```ts
-type Initializer<A extends unknown[]> = ((this: object, ...args: A) => unknown) & { prototype: unknown }
-
-export function createInstance<A extends unknown[]>(_initializer: Initializer<A>, ..._args: A): object {
-  // 在这里完成实现
+type Initializer<A extends unknown[]> = ((this: object, ...args: A) => unknown) & {
+  prototype: unknown
 }
+declare function createInstance<A extends unknown[]>(initializer: Initializer<A>, ...args: A): object
 ```
 
 ## 示例
@@ -29,6 +28,14 @@ card.label // '已读'
 card instanceof Card // true
 ```
 
+### 构造器可以显式替换实例
+
+先为 Card 准备以 Card.prototype 为原型的新对象，再把这个对象作为 this 调用 Card。构造器只给 this 设 label 时应得到这个实例；若它显式返回另一个对象则采用那个对象。
+
+## 边界自测
+
+分别让构造器返回 0、null 和一个函数。前两次仍得到创建的实例，第三次须得到返回的函数本身。本题只处理可按普通函数调用的构造器。
+
 ## 提示
 
 用 Object.create 建立原型关系，再用 Reflect.apply 将新对象作为 this。
@@ -37,6 +44,13 @@ card instanceof Card // true
 
 比较 Reflect.construct 的行为，说明为什么 ES 标准里的 class 不能通过普通调用模拟。
 
-## 文件说明
+## 动手练习
 
-JavaScript 的题目、测试和答案在当前目录中，TypeScript 版本见 ts/。
+在本题目录填写 `createInstance.js`，或在 `ts/createInstance.ts` 中完成 TypeScript 版本。以下命令从仓库根目录运行，分别验证两个版本。
+
+```sh
+pnpm --dir packages/problems/base exec vitest run --environment jsdom "Day 81/createInstance.spec.js"
+pnpm --dir packages/problems/base exec vitest run --environment jsdom "Day 81/ts/createInstance.spec.ts"
+```
+
+完成后可对照 `answer.js` 和 `ts/answer.ts` 查看参考实现。

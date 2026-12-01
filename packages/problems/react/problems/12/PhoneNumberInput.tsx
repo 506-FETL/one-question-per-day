@@ -7,11 +7,12 @@ export function formatPhoneNumber(value: string) {
 export default function PhoneInput() {
   const [phone, setPhone] = useState('')
   return (
-    <label>
+    <label className="exercise-demo exercise-phone">
       电话号码
       <input
         inputMode="numeric"
         type="tel"
+        placeholder="(416)728-9031"
         value={phone}
         onChange={event => setPhone(formatPhoneNumber(event.target.value))}
       />

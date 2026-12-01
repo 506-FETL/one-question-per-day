@@ -15,9 +15,7 @@
 ## 函数签名
 
 ```ts
-export function firstBad(isBad: (version: number) => boolean): (n: number) => number {
-  // 在这里完成实现
-}
+declare function firstBad(isBad: (version: number) => boolean): (n: number) => number
 ```
 
 ## 示例
@@ -30,6 +28,14 @@ find(4) // -1
 firstBad(() => true)(1) // 1
 ```
 
+### 如何确认找到的是第一版
+
+版本 1 至 8 中，从 5 起均故障。查询 4 正常只能排除 1 至 4；查询 6 故障时仍要保留 5。最终需要同时满足「本版故障」与「没有更早故障版」。
+
+## 边界自测
+
+用会记录实参的 isBad 自测：n 为 0 时直接得到 -1，回调一次也不应执行。全为正常的版本同样得到 -1，不能为了确认越界再查询 n+1。
+
 ## 提示
 
 用半开区间保存候选范围。中点出错时保留它和左侧，中点正常时排除它和左侧。
@@ -38,8 +44,13 @@ firstBad(() => true)(1) // 1
 
 若 isBad 需要发网络请求，设计异步版本，并计算最坏情况下的请求次数。
 
-## 文件说明
+## 动手练习
 
-- JavaScript 练习填写 `firstBad.js`，运行 `firstBad.spec.js`。
-- TypeScript 练习填写 `ts/firstBad.ts`，运行 `ts/firstBad.spec.ts`。
-- 参考实现放在两个版本各自的 `answer` 文件中。
+在本题目录填写 `firstBad.js`，或在 `ts/firstBad.ts` 中完成 TypeScript 版本。以下命令从仓库根目录运行，分别验证两个版本。
+
+```sh
+pnpm --dir packages/problems/base exec vitest run --environment jsdom "Day 36/firstBad.spec.js"
+pnpm --dir packages/problems/base exec vitest run --environment jsdom "Day 36/ts/firstBad.spec.ts"
+```
+
+完成后可对照 `answer.js` 和 `ts/answer.ts` 查看参考实现。

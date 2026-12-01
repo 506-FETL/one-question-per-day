@@ -12,11 +12,12 @@ function handleBlur(event: FocusEvent) {
 </script>
 
 <template>
-  <section>
-    <div @focusin="focused = true" @focusout="handleBlur">
+  <section class="exercise-demo">
+    <div class="focus-fields" @focusin="focused = true" @focusout="handleBlur">
       <label>姓氏 <input></label>
       <label>名字 <input></label>
     </div>
-    <output>{{ focused ? '区域内有焦点' : '区域内无焦点' }}</output>
+    <button type="button">移出输入区</button>
+    <output aria-live="polite">{{ focused ? '区域内有焦点' : '区域内无焦点' }}</output>
   </section>
 </template>

@@ -9,10 +9,12 @@ export function useToggle(initial = false) {
 export default function ToggleExample() {
   const [enabled, toggle] = useToggle()
   return (
-    <button type="button" aria-pressed={enabled} onClick={toggle}>
-      通知（
-      {enabled ? '开' : '关'}
-      ）
-    </button>
+    <section className="exercise-demo exercise-toggle">
+      <button type="button" aria-pressed={enabled} onClick={toggle}>
+        通知（
+        {enabled ? '开' : '关'}
+        ）
+      </button>
+    </section>
   )
 }

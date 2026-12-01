@@ -10,7 +10,7 @@ function useTimeout(callback: () => void, delay: Ref<number | null>) {
 
 const value = ref('甲')
 const delay = ref<number | null>(null)
-const result = ref('')
+const result = ref<string | null>(null)
 useTimeout(() => {
   result.value = value.value
   delay.value = null
@@ -18,9 +18,13 @@ useTimeout(() => {
 </script>
 
 <template>
-  <section class="space-y-3">
+  <section class="exercise-demo">
     <label>内容 <input v-model="value"></label>
-    <button type="button" @click="delay = 800">开始 800ms 计时</button>
-    <div aria-live="polite">{{ result }}</div>
+    <button type="button" :disabled="delay !== null" @click="delay = 800">开始 800ms 计时</button>
+    <button type="button" :disabled="delay === null" @click="delay = null">取消计时</button>
+    <div class="exercise-readout">
+      <span>最近抄录</span>
+      <div aria-label="最近一次抄录" aria-live="polite">{{ result ?? '尚未记录' }}</div>
+    </div>
   </section>
 </template>

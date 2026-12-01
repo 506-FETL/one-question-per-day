@@ -13,9 +13,7 @@
 ## 函数签名
 
 ```ts
-export function domTags(_root: Element | null): string[] {
-  // 在这里完成实现
-}
+declare function domTags(root: Element | null): string[]
 ```
 
 ## 示例
@@ -26,6 +24,14 @@ root.innerHTML = '<p><b>加粗</b></p><p>重复</p>'
 domTags(root) // ['div', 'p', 'b']
 ```
 
+### 第一次见到标签的顺序
+
+先记录根 div，再遍历第一个 p 及其中的 b，之后才访问第二个 p。第二个 p 本身已经记录，但仍要遍历它的子元素，否则会漏掉只出现在第二段里的标签。
+
+## 边界自测
+
+将第二个 p 中放入 i，结果应为 ['div', 'p', 'b', 'i']。文本、空格和注释不占结果位置，空根得到空数组。
+
 ## 提示
 
 深度优先遍历时按元素的 children 顺序访问，用 Set 去重并保留插入顺序。
@@ -34,6 +40,13 @@ domTags(root) // ['div', 'p', 'b']
 
 扩展为返回每种标签的出现次数，并支持选择是否遍历开放的影子根。
 
-## 文件说明
+## 动手练习
 
-JavaScript 的题目、测试和答案在当前目录中，TypeScript 版本见 ts/。
+在本题目录填写 `domTags.js`，或在 `ts/domTags.ts` 中完成 TypeScript 版本。以下命令从仓库根目录运行，分别验证两个版本。
+
+```sh
+pnpm --dir packages/problems/base exec vitest run --environment jsdom "Day 83/domTags.spec.js"
+pnpm --dir packages/problems/base exec vitest run --environment jsdom "Day 83/ts/domTags.spec.ts"
+```
+
+完成后可对照 `answer.js` 和 `ts/answer.ts` 查看参考实现。

@@ -6,6 +6,12 @@
 
 实现 `excludeItems(items, excludes)`。每一条条件指定属性键 `k` 和要排除的值 `v`。只要一个对象满足任意一条条件，就从结果中移除。
 
+## 要求
+
+1. 保持保留项的原有顺序，不改动两组输入。
+2. 多条条件互为“或”。同一个字段可以有多个排除值。
+3. 比较使用 Set 的值相等规则。对象值按引用比较。
+
 ## 函数签名
 
 ```ts
@@ -13,11 +19,7 @@ interface Exclusion<T> {
   k: keyof T
   v: T[keyof T]
 }
-
-function excludeItems<T extends object>(
-  items: readonly T[],
-  excludes: readonly Exclusion<T>[],
-): T[]
+declare function excludeItems<T extends object>(items: readonly T[], excludes: readonly Exclusion<T>[]): T[]
 ```
 
 ## 示例
@@ -36,11 +38,13 @@ excludeItems(items, [
 // [{ name: '触控板', category: '外设', state: '在售' }]
 ```
 
-## 要求
+### 按行判断排除条件
 
-1. 保持保留项的原有顺序，不改动两组输入。
-2. 多条条件互为“或”。同一个字段可以有多个排除值。
-3. 比较使用 Set 的值相等规则。对象值按引用比较。
+示例中的调试台命中分类条件，旧键盘命中状态条件，触控板两项均不命中。只要任意一项命中就删除，因此留下的只有原来的触控板对象。
+
+## 边界自测
+
+排除条件留空时，返回列表应与输入逐项一致。字段值若为对象，用两个形状相同的新对象作对照，只有引用与条件相同的那条应被排除。
 
 ## 提示
 
@@ -50,7 +54,13 @@ excludeItems(items, [
 
 设计允许同一条条件组合多个字段的版本，并区分“组内同时满足”和“组间任意满足”。
 
-## 文件说明
+## 动手练习
 
-- JavaScript 模板为 `excludeItems.js`，测试为 `excludeItems.spec.js`。
-- TypeScript 模板与测试放在 `ts/`，参考实现分别在 `answer.js` 和 `ts/answer.ts`。
+在本题目录填写 `excludeItems.js`，或在 `ts/excludeItems.ts` 中完成 TypeScript 版本。以下命令从仓库根目录运行，分别验证两个版本。
+
+```sh
+pnpm --dir packages/problems/base exec vitest run --environment jsdom "Day 44/excludeItems.spec.js"
+pnpm --dir packages/problems/base exec vitest run --environment jsdom "Day 44/ts/excludeItems.spec.ts"
+```
+
+完成后可对照 `answer.js` 和 `ts/answer.ts` 查看参考实现。

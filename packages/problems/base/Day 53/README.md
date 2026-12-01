@@ -15,9 +15,7 @@
 ## 函数签名
 
 ```ts
-export function completeAssign<T extends object>(target: T, ...sources: unknown[]): T {
-  // 在这里完成实现
-}
+declare function completeAssign<T extends object>(target: T, ...sources: unknown[]): T
 ```
 
 ## 示例
@@ -31,6 +29,14 @@ target.count = 0
 target.visible // false，仍是 getter
 ```
 
+### 复制 getter 后再改变接收者
+
+visible 的 getter 会读取 this.count。复制过程应当保留 getter 本身；以后读 target.visible 时，this 才是 target。于是 target.count 从 1 改成 0 后，读到的值也随之改变。
+
+## 边界自测
+
+给 getter 加一个调用计数器。刚复制完应为 0，只在首次读取目标属性时变为 1。再用 getOwnPropertyDescriptor 核对 getter 和可配置、可写等适用标志。
+
 ## 提示
 
 对每个来源键调用 getOwnPropertyDescriptor，过滤不可枚举项，再用 defineProperty 安装到目标。
@@ -39,8 +45,13 @@ target.visible // false，仍是 getter
 
 实现一个复制包括不可枚举键在内的版本，检查数组 length 和不可配置属性。
 
-## 文件说明
+## 动手练习
 
-- JavaScript 练习填写 `completeAssign.js`，运行 `completeAssign.spec.js`。
-- TypeScript 练习填写 `ts/completeAssign.ts`，运行 `ts/completeAssign.spec.ts`。
-- 参考实现放在两个版本各自的 `answer` 文件中。
+在本题目录填写 `completeAssign.js`，或在 `ts/completeAssign.ts` 中完成 TypeScript 版本。以下命令从仓库根目录运行，分别验证两个版本。
+
+```sh
+pnpm --dir packages/problems/base exec vitest run --environment jsdom "Day 53/completeAssign.spec.js"
+pnpm --dir packages/problems/base exec vitest run --environment jsdom "Day 53/ts/completeAssign.spec.ts"
+```
+
+完成后可对照 `answer.js` 和 `ts/answer.ts` 查看参考实现。

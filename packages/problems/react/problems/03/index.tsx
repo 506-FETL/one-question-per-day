@@ -8,7 +8,7 @@ export default function Problem() {
       <ProblemDescription>
         <Description />
       </ProblemDescription>
-      <ProblemAnswer>
+      <ProblemAnswer title="我的练习 · 计分牌" instruction="交替加减，观察中间的比分。">
         <Counter />
       </ProblemAnswer>
     </Problems>

@@ -2,7 +2,7 @@ import { mount } from '@vue/test-utils'
 import { expect, it } from 'vitest'
 import FirstRender from './FirstRender.vue'
 
-it('满足题面中示例的交互行为', async () => {
+it('仅首次渲染显示首次标志', async () => {
   const wrapper = mount(FirstRender, { attachTo: document.body })
   try {
     expect(wrapper.text()).toContain('首次')

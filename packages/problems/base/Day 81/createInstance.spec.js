@@ -12,3 +12,11 @@ it('建立原型，并采用构造器主动返回的对象', () => {
   expect(createInstance(Packet, 6)).toHaveProperty('value', 6)
   expect(createInstance(Override)).toEqual({ replaced: true })
 })
+
+it('构造器可以显式交付一个函数', () => {
+  const replacement = () => 5
+  function Maker() {
+    return replacement
+  }
+  expect(createInstance(Maker)).toBe(replacement)
+})

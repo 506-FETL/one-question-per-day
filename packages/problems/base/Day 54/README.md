@@ -16,16 +16,12 @@
 
 ```ts
 type TimerId = ReturnType<typeof setTimeout>
-
 interface TimeoutRegistry {
   setTimeout: <A extends unknown[]>(callback: (...args: A) => void, delay: number, ...args: A) => TimerId
   clearTimeout: (id: TimerId) => void
   clearAllTimeout: () => void
 }
-
-export function createTimeoutRegistry(host: Pick<typeof globalThis, 'setTimeout' | 'clearTimeout'> = globalThis): TimeoutRegistry {
-  // 在这里完成实现
-}
+declare function createTimeoutRegistry(host?: Pick<typeof globalThis, 'setTimeout' | 'clearTimeout'>): TimeoutRegistry
 ```
 
 ## 示例
@@ -38,6 +34,14 @@ timers.clearAllTimeout()
 // 两项都不会输出
 ```
 
+### 哪些定时任务属于同一个登记表
+
+登记表 A 创建两个任务，另一个任务由原生 setTimeout 创建。A.clearAllTimeout() 只取消 A 仍在等待的两项；原生任务到时仍然执行。
+
+## 边界自测
+
+先让一项任务自然到期，再清空登记表两次，之后登记一项新任务。新任务应照常收到传给 setTimeout 的额外参数，旧任务不会被再次执行。
+
 ## 提示
 
 用一个 Set 管理编号。任务开始执行之前删除编号，批量取消时迭代当前登记后清空集合。
@@ -46,8 +50,13 @@ timers.clearAllTimeout()
 
 加入同样受管理的 setInterval，并定义单独取消、批量取消和自我清理的关系。
 
-## 文件说明
+## 动手练习
 
-- JavaScript 练习填写 `createTimeoutRegistry.js`，运行 `createTimeoutRegistry.spec.js`。
-- TypeScript 练习填写 `ts/createTimeoutRegistry.ts`，运行 `ts/createTimeoutRegistry.spec.ts`。
-- 参考实现放在两个版本各自的 `answer` 文件中。
+在本题目录填写 `createTimeoutRegistry.js`，或在 `ts/createTimeoutRegistry.ts` 中完成 TypeScript 版本。以下命令从仓库根目录运行，分别验证两个版本。
+
+```sh
+pnpm --dir packages/problems/base exec vitest run --environment jsdom "Day 54/createTimeoutRegistry.spec.js"
+pnpm --dir packages/problems/base exec vitest run --environment jsdom "Day 54/ts/createTimeoutRegistry.spec.ts"
+```
+
+完成后可对照 `answer.js` 和 `ts/answer.ts` 查看参考实现。

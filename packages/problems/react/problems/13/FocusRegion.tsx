@@ -6,8 +6,8 @@ export function useFocus<T extends HTMLElement>() {
 export default function FocusExample() {
   const [ref, focused] = useFocus<HTMLDivElement>()
   return (
-    <section>
-      <div ref={ref}>
+    <section className="exercise-demo">
+      <div ref={ref} className="focus-fields">
         <label>
           姓氏
           <input />
@@ -17,7 +17,8 @@ export default function FocusExample() {
           <input />
         </label>
       </div>
-      <output>{focused ? '区域内有焦点' : '区域内无焦点'}</output>
+      <button type="button">移出输入区</button>
+      <output aria-live="polite">{focused ? '区域内有焦点' : '区域内无焦点'}</output>
     </section>
   )
 }

@@ -16,12 +16,8 @@
 
 ```ts
 type Done<T> = (error: unknown, value?: T) => void
-
 type Task<I, O> = (done: Done<O>, input: I) => void
-
-export function parallel<I, O>(tasks: readonly Task<I, O>[]): (done: Done<(O | undefined)[]>, initial: I) => void {
-  // 在这里完成实现
-}
+declare function parallel<I, O>(tasks: readonly Task<I, O>[]): (done: Done<(O | undefined)[]>, initial: I) => void
 ```
 
 ## 示例
@@ -35,6 +31,14 @@ run((error, values) => console.log(error, values))
 // null ['甲', '乙']，即使乙先完成
 ```
 
+### 按启动位置收集并行结果
+
+甲先登记但耗时 20 ms，乙马上完成。乙的值应写进下标 1，结果数组等甲写入下标 0 后才交付。两个任务都接收调用 run 时提供的同一个初始输入。
+
+## 边界自测
+
+让一个任务先报错，另一个稍后成功。最终回调只收到一次错误，迟来的成功不应引发第二次回调。空列表应直接交付空数组。
+
 ## 提示
 
 每个任务保留原始下标。单独跟踪剩余数量和是否已结束，防止后续回调重复交付。
@@ -43,8 +47,13 @@ run((error, values) => console.log(error, values))
 
 增加并发上限参数，在队列中保留慢任务的输入顺序和失败行为。
 
-## 文件说明
+## 动手练习
 
-- JavaScript 练习填写 `parallel.js`，运行 `parallel.spec.js`。
-- TypeScript 练习填写 `ts/parallel.ts`，运行 `ts/parallel.spec.ts`。
-- 参考实现放在两个版本各自的 `answer` 文件中。
+在本题目录填写 `parallel.js`，或在 `ts/parallel.ts` 中完成 TypeScript 版本。以下命令从仓库根目录运行，分别验证两个版本。
+
+```sh
+pnpm --dir packages/problems/base exec vitest run --environment jsdom "Day 56/parallel.spec.js"
+pnpm --dir packages/problems/base exec vitest run --environment jsdom "Day 56/ts/parallel.spec.ts"
+```
+
+完成后可对照 `answer.js` 和 `ts/answer.ts` 查看参考实现。

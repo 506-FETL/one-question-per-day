@@ -17,7 +17,7 @@ export default function EffectExample() {
   const [visible, setVisible] = useState(false)
   const [events, setEvents] = useState<string[]>([])
   return (
-    <section>
+    <section className="exercise-demo">
       <button type="button" onClick={() => setVisible(value => !value)}>切换子组件</button>
       {visible && <ExampleChild log={message => setEvents(items => [...items, message])} />}
       <p>

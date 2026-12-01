@@ -13,9 +13,7 @@
 ## 函数签名
 
 ```ts
-export function addDigits(_left: string, _right: string): string {
-  // 在这里完成实现
-}
+declare function addDigits(left: string, right: string): string
 ```
 
 ## 示例
@@ -25,6 +23,14 @@ addDigits('9999999999999999', '1') // '10000000000000000'
 addDigits('000', '00') // '0'
 ```
 
+### 跨过所有数位的进位
+
+以 '099' 加 '1' 为例，个位 9+1 写 0 进 1，十位 9+1 再写 0 进 1，百位 0+1 写 1，结果为 '100'。两个字符串长度不同时缺失位置按 0 处理。
+
+## 边界自测
+
+试 '999' 加 '1'，两份输入用尽后仍有进位，要多写一个最高位。再试 '000' 加 '0000'，去掉前导零后应留下一个字符 '0'。
+
 ## 提示
 
 从个位向最高位扫描，逐位求和并记录进位。用数组收集倒序结果，最后一次反转。
@@ -33,6 +39,13 @@ addDigits('000', '00') // '0'
 
 支持正负号，把异号相加转换成两个绝对值的减法。
 
-## 文件说明
+## 动手练习
 
-JavaScript 的题目、测试和答案在当前目录中，TypeScript 版本见 ts/。
+在本题目录填写 `addDigits.js`，或在 `ts/addDigits.ts` 中完成 TypeScript 版本。以下命令从仓库根目录运行，分别验证两个版本。
+
+```sh
+pnpm --dir packages/problems/base exec vitest run --environment jsdom "Day 82/addDigits.spec.js"
+pnpm --dir packages/problems/base exec vitest run --environment jsdom "Day 82/ts/addDigits.spec.ts"
+```
+
+完成后可对照 `answer.js` 和 `ts/answer.ts` 查看参考实现。

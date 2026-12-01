@@ -10,3 +10,9 @@ it('复用节点并让旧表头指向空', () => {
   expect(first.next).toBeNull()
   expect(reverseList(null)).toBeNull()
 })
+
+it('单个节点反转后仍是原节点', () => {
+  const only = { value: 7, next: null }
+  expect(reverseList(only)).toBe(only)
+  expect(only.next).toBeNull()
+})

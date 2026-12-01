@@ -15,22 +15,11 @@
 ## 函数签名
 
 ```ts
-export class Queue<T> {
-  enqueue(_value: T): void {
-    // 在这里完成实现
-  }
-
-  dequeue(): T | undefined {
-    // 在这里完成实现
-  }
-
-  peek(): T | undefined {
-    // 在这里完成实现
-  }
-
-  get size(): number {
-    // 在这里完成实现
-  }
+declare class Queue<T> {
+  enqueue(value: T): void
+  dequeue(): T | undefined
+  peek(): T | undefined
+  get size(): number
 }
 ```
 
@@ -46,6 +35,14 @@ queue.peek() // 3
 queue.size // 2
 ```
 
+### 交错入队时谁在队首
+
+依次加入 8 和 3，移出 8，再加入 5。此时 3 仍排在 5 前。peek 两次都应看到 3，size 仍为 2，只有 dequeue 才会把 size 减一。
+
+## 边界自测
+
+先清空队列并额外 dequeue 一次，结果为 undefined、长度仍为 0。再加入一个值，队列应能从空状态恢复，不依赖上一次倒栈时的内容。
+
 ## 提示
 
 把新任务推到输入栈。只有输出栈为空时才把输入栈全部倒过去，避免重复移动同一批元素。
@@ -54,8 +51,13 @@ queue.size // 2
 
 分析连续执行 n 次入队出队后元素的总移动次数，并区分摊还复杂度和单次最坏复杂度。
 
-## 文件说明
+## 动手练习
 
-- JavaScript 练习填写 `Queue.js`，运行 `Queue.spec.js`。
-- TypeScript 练习填写 `ts/Queue.ts`，运行 `ts/Queue.spec.ts`。
-- 参考实现放在两个版本各自的 `answer` 文件中。
+在本题目录填写 `Queue.js`，或在 `ts/Queue.ts` 中完成 TypeScript 版本。以下命令从仓库根目录运行，分别验证两个版本。
+
+```sh
+pnpm --dir packages/problems/base exec vitest run --environment jsdom "Day 39/Queue.spec.js"
+pnpm --dir packages/problems/base exec vitest run --environment jsdom "Day 39/ts/Queue.spec.ts"
+```
+
+完成后可对照 `answer.js` 和 `ts/answer.ts` 查看参考实现。

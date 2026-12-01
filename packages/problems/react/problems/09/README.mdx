@@ -4,22 +4,40 @@ import Reference from './answer'
 
 ## 题目描述
 
-实现 useToggle，将布尔值和切换方法放到同一个接口。
+通知设置只有开、关两个状态。请把状态和「反转当前值」封装起来，让按钮外观、文案和辅助技术读到的状态始终一致。
+
+<a className="practice-jump" href="#my-exercise">跳到我的练习</a>
+
+## 参考演示
+
+切换通知，核对按钮文字与开关位置。
+
+<Reference />
+
+## 操作与预期结果
+
+| 操作 | 应看到的结果 | 验证的行为 |
+| --- | --- | --- |
+| 首次进入 | 通知（关），aria-pressed 为 false | 演示采用默认初值 |
+| 点一次通知按钮 | 通知（开），开关指示移到另一端 | 布尔值和文案同步 |
+| 快速再点两次 | 最后仍为开 | 两次反转都生效 |
 
 ## 接口与行为
 
 接收可选初始状态，默认关闭。调用 toggle 会反转当时的值。
 
-| 参数或状态 | 类型 | 行为 |
+| 参数或状态 | 类型或入口 | 约定 |
 | --- | --- | --- |
-| initial | `boolean`，可选 | 默认 `false` |
-| enabled | `boolean` | 当前开关状态 |
-| toggle | `() => void` | 反转当前状态 |
+| initial | `boolean，可选` | 只用于创建实例，省略时初始关闭。 |
+| enabled | `boolean` | 决定按钮文案和 aria-pressed。 |
+| toggle | `() => void` | 每次调用都反转当时的值。 |
 
 ## 类型定义
 
 ~~~ts
-useToggle(initial?: boolean): readonly [boolean, () => void]
+// #region signature
+declare function useToggle(initial?: boolean): readonly [boolean, () => void]
+// #endregion signature
 ~~~
 
 ## 用法示例
@@ -27,44 +45,30 @@ useToggle(initial?: boolean): readonly [boolean, () => void]
 ### 让按钮反映开关状态
 
 ~~~tsx
+// #region usage
 const [enabled, toggle] = useToggle(false)
 return <button type="button" aria-pressed={enabled} onClick={toggle}>通知</button>
+// #endregion usage
 ~~~
-
-### 在应用里引入
-
-~~~tsx
-import Toggle from './Toggle'
-
-export default function App() {
-  return <Toggle />
-}
-~~~
-
-### 操作与状态变化
-
-按钮最初显示「通知（关）」。点击它以后显示「通知（开）」且 aria-pressed 为 true，再点一次恢复。
 
 ## 边界条件
 
 同一批次内调用两次也要保留两次反转。按钮用 aria-pressed 暴露状态。
 
-## 测试要点
+## 实现提示
 
-同一批更新里调用两次应抵消。用属性检查状态，不能只靠颜色判断开关是否启用。
-
-## 提示
-
-反转操作依赖当前值。React 用函数式更新，Vue 在调用时读取 ref.value。
+通过前值计算下一次布尔状态，连续触发时不会始终读到同一份旧值。初始参数只用于创建这一份状态。
 
 ## 进阶
 
 增加显式设置的接口，允许调用方决定是否使用受控状态。
 
-## 如何练习
+## 动手练习
 
-填写 `Toggle.tsx` 中标出的待实现逻辑，题目页右侧展示当前实现。测试用例放在 `Toggle.spec.tsx`。
+从仓库根目录运行 `pnpm problem:react`，在右上角选择 Day 09。编辑 `Toggle.tsx` 中的 TODO，在「我的练习」中按上表核对。
 
-## 参考演示
+~~~sh
+pnpm --dir packages/problems/react exec vitest run problems/09/Toggle.spec.tsx
+~~~
 
-<Reference />
+测试导入练习文件。实现完成后，可在同目录的 `answer.tsx` 对照参考实现。

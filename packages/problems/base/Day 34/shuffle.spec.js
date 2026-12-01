@@ -9,3 +9,8 @@ it('可注入固定随机数，并保留原数组引用', () => {
   expect(shuffle([], random)).toEqual([])
   expect(random).not.toHaveBeenCalled()
 })
+
+it('随机源选中当前位置时允许排列不变', () => {
+  const input = [2, 2, 3]
+  expect(shuffle(input, () => 0.999)).toEqual([2, 2, 3])
+})

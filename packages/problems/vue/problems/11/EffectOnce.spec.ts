@@ -2,7 +2,7 @@ import { mount } from '@vue/test-utils'
 import { expect, it } from 'vitest'
 import EffectOnce from './EffectOnce.vue'
 
-it('满足题面中示例的交互行为', async () => {
+it('显示时注册并在隐藏时清理', async () => {
   const wrapper = mount(EffectOnce, { attachTo: document.body })
   try {
     await wrapper.find('button').trigger('click')

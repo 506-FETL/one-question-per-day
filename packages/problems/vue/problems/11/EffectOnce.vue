@@ -20,7 +20,7 @@ const ExampleChild = defineComponent({
 </script>
 
 <template>
-  <section>
+  <section class="exercise-demo">
     <button type="button" @click="visible = !visible">切换子组件</button>
     <ExampleChild v-if="visible" />
     <p>记录：{{ events.join('、') }}</p>

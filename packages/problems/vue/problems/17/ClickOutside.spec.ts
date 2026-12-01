@@ -3,7 +3,7 @@ import { expect, it } from 'vitest'
 import { nextTick } from 'vue'
 import ClickOutside from './ClickOutside.vue'
 
-it('满足题面中示例的交互行为', async () => {
+it('面板内点击保持展开，外侧点击关闭', async () => {
   const wrapper = mount(ClickOutside, { attachTo: document.body })
   try {
     await nextTick()

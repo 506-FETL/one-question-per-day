@@ -12,7 +12,7 @@ const debounced = useDebounce(value, ref(350))
 </script>
 
 <template>
-  <section>
+  <section class="exercise-demo">
     <label>即时输入 <input v-model="value"></label>
     <p aria-live="polite">稳定值：{{ debounced }}</p>
   </section>

@@ -8,7 +8,7 @@ export default function Problem() {
       <ProblemDescription>
         <Description />
       </ProblemDescription>
-      <ProblemAnswer>
+      <ProblemAnswer title="我的练习 · 电话号码" instruction="输入、粘贴或删除数字，观察括号和连字符。">
         <PhoneNumberInput />
       </ProblemAnswer>
     </Problems>

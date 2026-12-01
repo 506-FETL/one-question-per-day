@@ -13,9 +13,7 @@
 ## 函数签名
 
 ```ts
-export function fibonacci(_n: number): number {
-  // 在这里完成实现
-}
+declare function fibonacci(n: number): number
 ```
 
 ## 示例
@@ -26,6 +24,14 @@ fibonacci(1) // 1
 fibonacci(10) // 55
 ```
 
+### 两个变量怎样走到第十项
+
+把相邻两项从 (0, 1) 开始记录，每次把 (a, b) 更新为 (b, a+b)。连续三次得到 (1, 1)、(1, 2)、(2, 3)，此时第 3 项是左边的 2。
+
+## 边界自测
+
+n 为 0 时无需迭代，应直接得到 0。第 78 项为 8944394323791464，仍在 Number 的安全整数范围内；本题对更大项不要求精确的整数结果。
+
 ## 提示
 
 只保存前两项。每轮得到下一项后，把窗口向右移动一格。
@@ -34,6 +40,13 @@ fibonacci(10) // 55
 
 研究快速倍增公式，使用 bigint 把递归深度降到 O(log n)。
 
-## 文件说明
+## 动手练习
 
-JavaScript 的题目、测试和答案在当前目录中，TypeScript 版本见 ts/。
+在本题目录填写 `fibonacci.js`，或在 `ts/fibonacci.ts` 中完成 TypeScript 版本。以下命令从仓库根目录运行，分别验证两个版本。
+
+```sh
+pnpm --dir packages/problems/base exec vitest run --environment jsdom "Day 90/fibonacci.spec.js"
+pnpm --dir packages/problems/base exec vitest run --environment jsdom "Day 90/ts/fibonacci.spec.ts"
+```
+
+完成后可对照 `answer.js` 和 `ts/answer.ts` 查看参考实现。

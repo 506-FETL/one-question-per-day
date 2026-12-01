@@ -15,9 +15,10 @@
 ## 函数签名
 
 ```ts
-export function debounce<A extends unknown[]>(fn: (this: unknown, ...args: A) => void, wait: number, options: { leading?: boolean, trailing?: boolean } = {}): (this: unknown, ...args: A) => void {
-  // 在这里完成实现
-}
+declare function debounce<A extends unknown[]>(fn: (this: unknown, ...args: A) => void, wait: number, options?: {
+  leading?: boolean
+  trailing?: boolean
+}): (this: unknown, ...args: A) => void
 ```
 
 ## 示例
@@ -29,6 +30,14 @@ report('结束')
 // 约 100ms 后输出“结束”
 ```
 
+### 单击和连击的差别
+
+两端都开启且等待 100 ms 时，单击 A 会立即执行，100 ms 后无需再发 A。若 A 后 40 ms 又点 B，第二次操作会把窗口延至 140 ms，此时才补发 B。
+
+## 边界自测
+
+把 trailing 关掉，快速点 A、B 只应收到 A。等完整的静默期过去再点 C，C 应当重新获得立即执行的机会。
+
 ## 提示
 
 区分当前调用是否发生在上一轮的等待期内。两项都启用时，单独一次调用不需要末尾补发。
@@ -37,8 +46,13 @@ report('结束')
 
 提供 cancel 和 pending 方法，验证取消后再次首发的行为。
 
-## 文件说明
+## 动手练习
 
-- JavaScript 练习填写 `debounce.js`，运行 `debounce.spec.js`。
-- TypeScript 练习填写 `ts/debounce.ts`，运行 `ts/debounce.spec.ts`。
-- 参考实现放在两个版本各自的 `answer` 文件中。
+在本题目录填写 `debounce.js`，或在 `ts/debounce.ts` 中完成 TypeScript 版本。以下命令从仓库根目录运行，分别验证两个版本。
+
+```sh
+pnpm --dir packages/problems/base exec vitest run --environment jsdom "Day 33/debounce.spec.js"
+pnpm --dir packages/problems/base exec vitest run --environment jsdom "Day 33/ts/debounce.spec.ts"
+```
+
+完成后可对照 `answer.js` 和 `ts/answer.ts` 查看参考实现。

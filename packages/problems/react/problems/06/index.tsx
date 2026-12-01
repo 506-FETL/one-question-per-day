@@ -8,7 +8,7 @@ export default function Problem() {
       <ProblemDescription>
         <Description />
       </ProblemDescription>
-      <ProblemAnswer>
+      <ProblemAnswer title="我的练习 · 资源查询" instruction="先后选择两个资源，再试一次失败和暂停。">
         <Request />
       </ProblemAnswer>
     </Problems>

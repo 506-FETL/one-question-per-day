@@ -7,3 +7,8 @@ it('忽略个别失败，并在所有项都失败时汇总原因', async () => {
     .rejects
     .toMatchObject({ errors: ['甲', '乙'] })
 })
+
+it('空输入产生没有子错误的 AggregateError', async () => {
+  await expect(promiseAny([])).rejects.toBeInstanceOf(AggregateError)
+  await expect(promiseAny([])).rejects.toMatchObject({ errors: [] })
+})

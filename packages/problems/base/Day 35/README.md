@@ -15,9 +15,7 @@
 ## 函数签名
 
 ```ts
-export function decode(matrix: readonly (readonly string[])[]): string {
-  // 在这里完成实现
-}
+declare function decode(matrix: readonly (readonly string[])[]): string
 ```
 
 ## 示例
@@ -33,6 +31,14 @@ decode(grid) // 'AGMIE'
 decode([['一', '二']]) // '一二'
 ```
 
+### 把访问坐标写出来
+
+题中三行五列的矩阵依次访问 (0,0)、(1,1)、(2,2)、(1,3)、(0,4)，对应 A、G、M、I、E。每一步列号加一，只有行号的移动方向会折返。
+
+## 边界自测
+
+给出两行但只有一列的矩阵，答案应只含左上角字符。给出一行多列时，每一步留在第 0 行，结果就是这一行的拼接。
+
 ## 提示
 
 行号和纵向步长是两份独立状态。每读完一列，预测下一行是否越界，必要时将步长取反。
@@ -41,8 +47,13 @@ decode([['一', '二']]) // '一二'
 
 输出字符之外的坐标序列，并为每个字符还原它在矩阵中的位置。
 
-## 文件说明
+## 动手练习
 
-- JavaScript 练习填写 `decode.js`，运行 `decode.spec.js`。
-- TypeScript 练习填写 `ts/decode.ts`，运行 `ts/decode.spec.ts`。
-- 参考实现放在两个版本各自的 `answer` 文件中。
+在本题目录填写 `decode.js`，或在 `ts/decode.ts` 中完成 TypeScript 版本。以下命令从仓库根目录运行，分别验证两个版本。
+
+```sh
+pnpm --dir packages/problems/base exec vitest run --environment jsdom "Day 35/decode.spec.js"
+pnpm --dir packages/problems/base exec vitest run --environment jsdom "Day 35/ts/decode.spec.ts"
+```
+
+完成后可对照 `answer.js` 和 `ts/answer.ts` 查看参考实现。

@@ -13,11 +13,11 @@
 ## 函数签名
 
 ```ts
-export class FakeTimer {
-  now(): number { // 在这里完成实现 }
-  setTimeout(_callback: () => void, _delay = 0): number { // 在这里完成实现 }
-  clearTimeout(_id: number): void { // 在这里完成实现 }
-  tick(_milliseconds: number): void { // 在这里完成实现 }
+declare class FakeTimer {
+  now(): number
+  setTimeout(callback: () => void, delay?: number): number
+  clearTimeout(id: number): void
+  tick(milliseconds: number): void
 }
 ```
 
@@ -33,6 +33,14 @@ clock.tick(20)
 clock.now() // 20
 ```
 
+### 一次 tick 中嵌套的任务
+
+虚拟时间从 0 开始。先在 3 ms 安排 A，A 内再安排延迟 2 ms 的 B。调用 tick(10) 时，A 读到 3，B 读到 5，两者执行完后外部再读时钟才得到 10。
+
+## 边界自测
+
+同一时刻的两个回调按登记顺序运行，被 clearTimeout 的任务要跳过。若时间增量是负数或 Infinity，应抛出 RangeError 并保留原时间。
+
 ## 提示
 
 记录绝对到期时间和登记顺序。从待运行任务中选最早的一项执行，执行前把当前时间设为它的到期时间。
@@ -41,6 +49,13 @@ clock.now() // 20
 
 换成最小堆以降低查找下一项的时间，并支持模拟周期定时器。
 
-## 文件说明
+## 动手练习
 
-JavaScript 的题目、测试和答案在当前目录中，TypeScript 版本见 ts/。
+在本题目录填写 `FakeTimer.js`，或在 `ts/FakeTimer.ts` 中完成 TypeScript 版本。以下命令从仓库根目录运行，分别验证两个版本。
+
+```sh
+pnpm --dir packages/problems/base exec vitest run --environment jsdom "Day 62/FakeTimer.spec.js"
+pnpm --dir packages/problems/base exec vitest run --environment jsdom "Day 62/ts/FakeTimer.spec.ts"
+```
+
+完成后可对照 `answer.js` 和 `ts/answer.ts` 查看参考实现。

@@ -13,7 +13,7 @@ function increase() {
 </script>
 
 <template>
-  <section class="space-x-3">
+  <section class="exercise-demo exercise-counter">
     <button type="button" @click="decrease">减 1</button>
     <output aria-live="polite">{{ count }}</output>
     <button type="button" @click="increase">加 1</button>

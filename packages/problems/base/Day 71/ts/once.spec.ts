@@ -1,4 +1,4 @@
-import { expect, it } from 'vitest'
+import { expect, it, vi } from 'vitest'
 import { once } from './once'
 
 it('初次抛错可以重试，成功后忽略新参数', () => {
@@ -13,4 +13,12 @@ it('初次抛错可以重试，成功后忽略新参数', () => {
   expect(run()).toBe(8)
   expect(run()).toBe(8)
   expect(count).toBe(2)
+})
+
+it('undefined 是可以缓存的成功结果', () => {
+  const fn = vi.fn(() => undefined)
+  const run = once(fn)
+  expect(run()).toBeUndefined()
+  expect(run()).toBeUndefined()
+  expect(fn).toHaveBeenCalledTimes(1)
 })

@@ -4,22 +4,46 @@ import Reference from './answer'
 
 ## 题目描述
 
-建立能从组件外更新的对象状态。订阅某个字段的组件只响应该字段的写入。
+有两个可以独立修改的字段：计数和备注修订次数。两个读数来自同一个对象，请让各自的展示组件只订阅自己读取的字段。这样才能分辨「确实写入了备注」和「对计数产生了更新」。
+
+<a className="practice-jump" href="#my-exercise">跳到我的练习</a>
+
+## 参考演示
+
+分别写入计数和备注，对照两处读数。
+
+<Reference />
+
+## 操作与预期结果
+
+| 操作 | 应看到的结果 | 验证的行为 |
+| --- | --- | --- |
+| 首次打开 | 计数 0，备注修订 0 | 两个字段有各自的读数 |
+| 点「修改备注」两次 | 备注修订 2，计数仍为 0 | 一次写入只通知对应字段 |
+| 再点「计数加 1」 | 计数 1，备注仍为 2 | 订阅的字段由显示组件选择 |
 
 ## 接口与行为
 
-React 实现 createProxyStore 和 useProxyValue。Vue 使用 reactive 的属性跟踪提供相同效果。练习只涉及第一层属性。
+只跟踪对象的第一层字段。每个读数组件只读取指定的一个键。
 
-| 参数或状态 | 类型 | 行为 |
+| 参数或状态 | 类型或入口 | 约定 |
 | --- | --- | --- |
-| initial | 对象类型 `T` | 提供初始字段及值 |
-| state | `T` | 对代理对象赋值会发布变化 |
-| subscribe | 按键订阅，返回清理函数 | 订阅只观察对应字段 |
+| 初始字段 | `count、notes` | 前者记录计数，后者记录备注被修改的次数，初始都为 0。 |
+| 写入对象 | `store.state` | 每次只修改一个字段，相同值不触发该字段的更新。 |
+| 读取字段 | `useProxyValue(store, key)` | 两处输出分别观察 count 和 notes，卸载时释放各自订阅。 |
 
 ## 类型定义
 
 ~~~ts
-createProxyStore<T extends object>(initial: T): ProxyStore<T>
+// #region signature
+interface ProxyStore<T extends object> {
+  state: T
+  subscribe: (key: keyof T, notify: () => void) => () => void
+}
+
+declare function createProxyStore<T extends object>(initial: T): ProxyStore<T>
+declare function useProxyValue<T extends object, K extends keyof T>(store: ProxyStore<T>, key: K): T[K]
+// #endregion signature
 ~~~
 
 ## 用法示例
@@ -27,48 +51,34 @@ createProxyStore<T extends object>(initial: T): ProxyStore<T>
 ### 只订阅当前组件需要的字段
 
 ~~~tsx
+// #region usage
 const store = createProxyStore({ count: 0, notes: 0 })
 
 function CounterValue() {
   return <output>{useProxyValue(store, 'count')}</output>
 }
 // 写入 store.state.notes 不触发 CounterValue 的订阅更新。
+// #endregion usage
 ~~~
-
-### 在应用里引入
-
-~~~tsx
-import ProxyState from './ProxyState'
-
-export default function App() {
-  return <ProxyState />
-}
-~~~
-
-### 操作与状态变化
-
-演示初始显示 0。点「修改备注」时计数显示不刷新，点「计数加 1」时计数视图更新。两种写入都通过同一个对象进行。
 
 ## 边界条件
 
 写入和当前值 Object.is 相等时不发送通知。订阅组件卸载后清理监听。
 
-## 测试要点
+## 实现提示
 
-相同值重复写入不通知。删除监听后不再回调。Vue 版要把实际读取 count 的展示逻辑留在独立子组件中。
-
-## 提示
-
-React 使用 useSyncExternalStore 接入外部订阅。Vue 的渲染跟踪应发生在读取该字段的子组件中。
+按字段保存监听器，通过 useSyncExternalStore 读取该字段的快照。相同值不应发通知；退订只移除这一位监听器。
 
 ## 进阶
 
 支持嵌套属性和删除操作，并设计订阅作用域在读取字段改变时的行为。
 
-## 如何练习
+## 动手练习
 
-填写 `ProxyState.tsx` 中标出的待实现逻辑，题目页右侧展示当前实现。测试用例放在 `ProxyState.spec.tsx`。
+从仓库根目录运行 `pnpm problem:react`，在右上角选择 Day 15。编辑 `ProxyState.tsx` 中的 TODO，在「我的练习」中按上表核对。
 
-## 参考演示
+~~~sh
+pnpm --dir packages/problems/react exec vitest run problems/15/ProxyState.spec.tsx
+~~~
 
-<Reference />
+测试导入练习文件。实现完成后，可在同目录的 `answer.tsx` 对照参考实现。

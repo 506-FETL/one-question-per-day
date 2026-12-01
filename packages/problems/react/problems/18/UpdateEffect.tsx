@@ -14,9 +14,13 @@ export default function UpdateEffectExample() {
     setMessage(`结果已更新为 ${count}`)
   }, [count])
   return (
-    <section>
+    <section className="exercise-demo">
       <button type="button" onClick={() => setCount(value => value + 1)}>加 1</button>
-      <output>{message}</output>
+      <span>
+        当前数量：
+        {count}
+      </span>
+      <output>{message || '尚无更新记录'}</output>
     </section>
   )
 }

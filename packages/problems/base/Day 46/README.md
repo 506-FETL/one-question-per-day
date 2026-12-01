@@ -15,9 +15,7 @@
 ## 函数签名
 
 ```ts
-export function detectType(value: unknown): string {
-  // 在这里完成实现
-}
+declare function detectType(value: unknown): string
 ```
 
 ## 示例
@@ -29,6 +27,14 @@ detectType([]) // 'array'
 detectType(/abc/) // 'regexp'
 ```
 
+### 原生类型标签提供了什么
+
+对 null、数组和日期直接使用 typeof 会得到相同的 object。本题需要分别报告 null、array、date，调用方据此选择不同的显示方式。
+
+## 边界自测
+
+给普通对象设置 Symbol.toStringTag 为 Widget，期望输出 widget。这里识别的是 JavaScript 暴露的标签，因此这个工具不能用来验证一个对象的来源。
+
 ## 提示
 
 查看 Object.prototype.toString 以不同接收者调用时的结果，再切出方括号里的内建标签。
@@ -37,8 +43,13 @@ detectType(/abc/) // 'regexp'
 
 比较跨 iframe 的数组判断，并解释为什么标签可以被 Symbol.toStringTag 改写。
 
-## 文件说明
+## 动手练习
 
-- JavaScript 练习填写 `detectType.js`，运行 `detectType.spec.js`。
-- TypeScript 练习填写 `ts/detectType.ts`，运行 `ts/detectType.spec.ts`。
-- 参考实现放在两个版本各自的 `answer` 文件中。
+在本题目录填写 `detectType.js`，或在 `ts/detectType.ts` 中完成 TypeScript 版本。以下命令从仓库根目录运行，分别验证两个版本。
+
+```sh
+pnpm --dir packages/problems/base exec vitest run --environment jsdom "Day 46/detectType.spec.js"
+pnpm --dir packages/problems/base exec vitest run --environment jsdom "Day 46/ts/detectType.spec.ts"
+```
+
+完成后可对照 `answer.js` 和 `ts/answer.ts` 查看参考实现。

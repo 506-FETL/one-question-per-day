@@ -4,21 +4,40 @@ import Reference from './answer'
 
 ## 题目描述
 
-实现 useIsFirstRender。组件初次渲染报告 true，此后的状态更新报告 false。
+欢迎语只在组件第一次出现在页面时使用，后续更新显示常规文案。请记录当前实例是否已经提交过首次渲染。页面提供一个无关的计数按钮，让你能主动制造第二次和第三次渲染。
+
+<a className="practice-jump" href="#my-exercise">跳到我的练习</a>
+
+## 参考演示
+
+点「更新」触发一次渲染，查看阶段文字。
+
+<Reference />
+
+## 操作与预期结果
+
+| 操作 | 应看到的结果 | 验证的行为 |
+| --- | --- | --- |
+| 第一次进入页面 | 显示「首次」，按钮计数为 0 | 记录挂载本身不应引发第二次渲染 |
+| 点击「更新」两次 | 显示「已更新」，按钮计数变为 2 | 一旦更新过就不会再回到首次 |
+| 换到别的题目再返回 | 重新显示「首次」 | 重新挂载会创建新的实例 |
 
 ## 接口与行为
 
 每个组件实例单独记忆状态，判断操作本身不触发额外渲染。
 
-| 参数或状态 | 类型 | 行为 |
+| 参数或状态 | 类型或入口 | 约定 |
 | --- | --- | --- |
-| 调用时机 | 组件渲染期间 | 首次读取为 `true` |
-| 后续读取 | 组件状态更新后 | 返回 `false`，不因读取额外刷新 |
+| 首次渲染 | `useIsFirstRender()` | 本实例第一次渲染读到 true。 |
+| 后续渲染 | `boolean` | 按钮触发下一次更新后读到 false，读取本身不触发更新。 |
+| 重新进入 | `新实例` | 初始标记与之前实例独立。 |
 
 ## 类型定义
 
 ~~~ts
-useIsFirstRender(): boolean
+// #region signature
+declare function useIsFirstRender(): boolean
+// #endregion signature
 ~~~
 
 ## 用法示例
@@ -26,45 +45,31 @@ useIsFirstRender(): boolean
 ### 判断首次渲染
 
 ~~~ts
+// #region usage
 const first = useIsFirstRender()
 const [count, setCount] = useState(0)
 // 首次 first 为 true。setCount 触发下一次渲染后，first 为 false。
+// #endregion usage
 ~~~
-
-### 在应用里引入
-
-~~~tsx
-import FirstRender from './FirstRender'
-
-export default function App() {
-  return <FirstRender />
-}
-~~~
-
-### 操作与状态变化
-
-首次打开组件，文字显示「首次」。点击「更新」改变一个与判断无关的计数，文字才变为「已更新」。
 
 ## 边界条件
 
 重新挂载会恢复首次状态，其他实例更新不会影响当前实例。
 
-## 测试要点
+## 实现提示
 
-新挂载的另一个实例也会先显示「首次」。在不触发状态更新的情况下，初始画面无需主动刷新。
-
-## 提示
-
-首次提交完成后记录已渲染。不要用一次额外的状态更新只为改变内部标志。
+用 ref 保存当前实例的标记，在提交后修改。若用 state 专门翻转标记，首次文案会在用户操作前消失。
 
 ## 进阶
 
 观察严格模式、重新挂载以及同一页面两个实例的行为。
 
-## 如何练习
+## 动手练习
 
-填写 `FirstRender.tsx` 中标出的待实现逻辑，题目页右侧展示当前实现。测试用例放在 `FirstRender.spec.tsx`。
+从仓库根目录运行 `pnpm problem:react`，在右上角选择 Day 05。编辑 `FirstRender.tsx` 中的 TODO，在「我的练习」中按上表核对。
 
-## 参考演示
+~~~sh
+pnpm --dir packages/problems/react exec vitest run problems/05/FirstRender.spec.tsx
+~~~
 
-<Reference />
+测试导入练习文件。实现完成后，可在同目录的 `answer.tsx` 对照参考实现。

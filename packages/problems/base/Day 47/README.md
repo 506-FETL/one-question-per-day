@@ -16,9 +16,7 @@
 ## 函数签名
 
 ```ts
-export function stringify(value: unknown): string | undefined {
-  // 在这里完成实现
-}
+declare function stringify(value: unknown): string | undefined
 ```
 
 ## 示例
@@ -31,6 +29,14 @@ stringify(Infinity) // 'null'
 stringify(4n) // 抛出 TypeError
 ```
 
+### 同一个值为何有三种去向
+
+顶层 undefined 没有对应的 JSON 文本。在数组中必须保留下标，所以该项写成 null；作为对象字段时则省略整个键值对。Infinity 放进数组时也写成 null。
+
+## 边界自测
+
+把同一个普通对象放进数组两次，这种共享引用应能正常编码。再让该对象的一个字段指回自身，沿当前递归路径才会形成环并抛出 TypeError。
+
 ## 提示
 
 递归区分数组和对象。对数组始终访问每个位置，对象逐个检查可枚举字符串键。用当前递归路径检测环，离开分支时移除对象。
@@ -39,8 +45,13 @@ stringify(4n) // 抛出 TypeError
 
 然后支持 replacer 和缩进，并处理 Number、String、Boolean 的包装对象。
 
-## 文件说明
+## 动手练习
 
-- JavaScript 练习填写 `stringify.js`，运行 `stringify.spec.js`。
-- TypeScript 练习填写 `ts/stringify.ts`，运行 `ts/stringify.spec.ts`。
-- 参考实现放在两个版本各自的 `answer` 文件中。
+在本题目录填写 `stringify.js`，或在 `ts/stringify.ts` 中完成 TypeScript 版本。以下命令从仓库根目录运行，分别验证两个版本。
+
+```sh
+pnpm --dir packages/problems/base exec vitest run --environment jsdom "Day 47/stringify.spec.js"
+pnpm --dir packages/problems/base exec vitest run --environment jsdom "Day 47/ts/stringify.spec.ts"
+```
+
+完成后可对照 `answer.js` 和 `ts/answer.ts` 查看参考实现。

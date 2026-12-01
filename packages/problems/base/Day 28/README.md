@@ -15,13 +15,9 @@
 ## 函数签名
 
 ```ts
-export const placeholder = Symbol('placeholder')
-
+declare const placeholder: unique symbol
 type Curried<T, R> = (...args: (T | typeof placeholder)[]) => R | Curried<T, R>
-
-export function curry<A extends unknown[], R>(fn: (...args: A) => R): Curried<A[number], R> {
-  // 在这里完成实现
-}
+declare function curry<A extends unknown[], R>(fn: (...args: A) => R): Curried<A[number], R>
 ```
 
 ## 示例
@@ -34,6 +30,14 @@ pending('还剩', '个') // ['还剩', 3, '个']
 pending('已售', '箱') // ['已售', 3, '箱']
 ```
 
+### 三个位置如何补齐
+
+先传入「空、3、空」，3 已占据第二个位置。下一批只有一个词时，它填在第一个空位，结果仍是函数。最后一个词填入第三个位置后才调用原函数。
+
+## 边界自测
+
+用同一份「空、3、空」分别组合「还剩、个」和「已售、箱」。若第二份结果带有第一份的前缀，说明两个分支共享了可变参数数组。
+
 ## 提示
 
 将本轮输入优先填到此前预留的位置。只遍历已有的参数列表，避免把当前一轮中新追加的占位符也填掉。
@@ -42,8 +46,13 @@ pending('已售', '箱') // ['已售', 3, '箱']
 
 为不同类型的参数元组推导剩余参数位置，并检查填入占位符的参数类型。
 
-## 文件说明
+## 动手练习
 
-- JavaScript 练习填写 `curry.js`，运行 `curry.spec.js`。
-- TypeScript 练习填写 `ts/curry.ts`，运行 `ts/curry.spec.ts`。
-- 参考实现放在两个版本各自的 `answer` 文件中。
+在本题目录填写 `curry.js`，或在 `ts/curry.ts` 中完成 TypeScript 版本。以下命令从仓库根目录运行，分别验证两个版本。
+
+```sh
+pnpm --dir packages/problems/base exec vitest run --environment jsdom "Day 28/curry.spec.js"
+pnpm --dir packages/problems/base exec vitest run --environment jsdom "Day 28/ts/curry.spec.ts"
+```
+
+完成后可对照 `answer.js` 和 `ts/answer.ts` 查看参考实现。

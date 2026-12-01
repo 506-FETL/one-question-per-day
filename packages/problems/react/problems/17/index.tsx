@@ -8,7 +8,7 @@ export default function Problem() {
       <ProblemDescription>
         <Description />
       </ProblemDescription>
-      <ProblemAnswer>
+      <ProblemAnswer title="我的练习 · 外侧点击" instruction="打开面板，分别点面板内容与外部区域。">
         <ClickOutside />
       </ProblemAnswer>
     </Problems>

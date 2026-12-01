@@ -15,18 +15,10 @@
 ## 函数签名
 
 ```ts
-export class NodeStore<T> {
-  set(_node: Node, _value: T): void {
-    // 在这里完成实现
-  }
-
-  get(_node: Node): T | undefined {
-    // 在这里完成实现
-  }
-
-  has(_node: Node): boolean {
-    // 在这里完成实现
-  }
+declare class NodeStore<T> {
+  set(node: Node, value: T): void
+  get(node: Node): T | undefined
+  has(node: Node): boolean
 }
 ```
 
@@ -42,6 +34,14 @@ store.has(first) // true
 store.has(second) // false
 ```
 
+### 两个相同标签为什么能作不同的键
+
+两个独立创建的 p 元素即使文字相同，仍是两个节点。给第一个存 undefined 后，get 的结果与缺失时一样；has 才能区分这两种状态。
+
+## 边界自测
+
+把第二个节点赋给一个别名，通过别名 set，再用原变量 get，应读到刚写的值。克隆出来的节点则有新的身份，不会继承存储。
+
 ## 提示
 
 不要用 HTML 内容或 id 推断节点身份。用支持弱引用键的数据结构保存节点对应的值。
@@ -50,8 +50,13 @@ store.has(second) // false
 
 讨论为什么弱引用映射不提供遍历接口，以及如何避免让调试辅助表意外保留强引用。
 
-## 文件说明
+## 动手练习
 
-- JavaScript 练习填写 `NodeStore.js`，运行 `NodeStore.spec.js`。
-- TypeScript 练习填写 `ts/NodeStore.ts`，运行 `ts/NodeStore.spec.ts`。
-- 参考实现放在两个版本各自的 `answer` 文件中。
+在本题目录填写 `NodeStore.js`，或在 `ts/NodeStore.ts` 中完成 TypeScript 版本。以下命令从仓库根目录运行，分别验证两个版本。
+
+```sh
+pnpm --dir packages/problems/base exec vitest run --environment jsdom "Day 43/NodeStore.spec.js"
+pnpm --dir packages/problems/base exec vitest run --environment jsdom "Day 43/ts/NodeStore.spec.ts"
+```
+
+完成后可对照 `answer.js` 和 `ts/answer.ts` 查看参考实现。

@@ -8,7 +8,7 @@ export default function Problem() {
       <ProblemDescription>
         <Description />
       </ProblemDescription>
-      <ProblemAnswer>
+      <ProblemAnswer title="我的练习 · 悬停区域" instruction="将指针移入框内，再移出边界。">
         <Hover />
       </ProblemAnswer>
     </Problems>

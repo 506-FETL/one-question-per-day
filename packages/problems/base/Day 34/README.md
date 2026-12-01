@@ -15,9 +15,7 @@
 ## 函数签名
 
 ```ts
-export function shuffle<T>(items: T[], random = Math.random): T[] {
-  // 在这里完成实现
-}
+declare function shuffle<T>(items: T[], random?: () => number): T[]
 ```
 
 ## 示例
@@ -30,6 +28,14 @@ result // ['乙', '丙', '甲']
 result === items // true
 ```
 
+### 用固定随机源复盘洗牌
+
+给三个元素甲、乙、丙注入始终返回 0 的随机函数。第一轮把甲换到末尾，得到丙、乙、甲；第二轮把丙换到下标 1，得到乙、丙、甲。已经固定的末位不再参与抽取。
+
+## 边界自测
+
+随机函数也可能每轮都选中当前位置，此时排列可以保持原样。测试应核对元素、出现次数和数组引用，不能要求每次洗牌一定改变顺序。
+
 ## 提示
 
 从末尾向前处理。每次从包含当前位置在内的未确定区间里等概率选一个下标交换。
@@ -38,8 +44,13 @@ result === items // true
 
 用小数组枚举随机选择路径，验证每种排列有相同数量的生成路径。
 
-## 文件说明
+## 动手练习
 
-- JavaScript 练习填写 `shuffle.js`，运行 `shuffle.spec.js`。
-- TypeScript 练习填写 `ts/shuffle.ts`，运行 `ts/shuffle.spec.ts`。
-- 参考实现放在两个版本各自的 `answer` 文件中。
+在本题目录填写 `shuffle.js`，或在 `ts/shuffle.ts` 中完成 TypeScript 版本。以下命令从仓库根目录运行，分别验证两个版本。
+
+```sh
+pnpm --dir packages/problems/base exec vitest run --environment jsdom "Day 34/shuffle.spec.js"
+pnpm --dir packages/problems/base exec vitest run --environment jsdom "Day 34/ts/shuffle.spec.ts"
+```
+
+完成后可对照 `answer.js` 和 `ts/answer.ts` 查看参考实现。

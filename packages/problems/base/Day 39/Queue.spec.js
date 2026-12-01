@@ -13,3 +13,14 @@ it('交错入队和出队仍保持先入先出', () => {
   expect(queue.dequeue()).toBe(5)
   expect(queue.dequeue()).toBeUndefined()
 })
+
+it('清空后仍可再次入队', () => {
+  const queue = new Queue()
+  expect(queue.peek()).toBeUndefined()
+  queue.enqueue(1)
+  queue.dequeue()
+  expect(queue.size).toBe(0)
+  queue.enqueue(2)
+  expect(queue.peek()).toBe(2)
+  expect(queue.dequeue()).toBe(2)
+})

@@ -2,7 +2,7 @@ import { mount } from '@vue/test-utils'
 import { expect, it } from 'vitest'
 import ArrayState from './ArrayState.vue'
 
-it('满足题面中示例的交互行为', async () => {
+it('先删除再追加保留列表顺序', async () => {
   const wrapper = mount(ArrayState, { attachTo: document.body })
   try {
     await wrapper.findAll('button')[1].trigger('click')
