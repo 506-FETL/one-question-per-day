@@ -27,6 +27,7 @@ export default defineConfig({
           exports: 'auto',
           inlineDynamicImports: true,
           entryFileNames: 'index.cjs',
+          assetFileNames: 'assets/[name]-[hash][extname]',
         },
       ],
     },

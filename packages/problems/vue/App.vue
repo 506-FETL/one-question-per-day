@@ -15,8 +15,8 @@ import { SkeletonCard } from './layout'
 const router = useRouter()
 const urlDay = ref(localStorage.getItem('urlDay') || defaultUrlDay)
 
-const files = import.meta.glob('./problems/*/*')
-const dirs = Array.from(new Set(Object.keys(files).map(p => p.split('/')[2]))).sort()
+const paths = Object.keys(import.meta.glob('./problems/*/index.vue'))
+const dirs = Array.from(new Set(paths.map(p => p.split('/')[2]))).sort()
 const allProblems = dirs.map((dir) => {
   return { day: dir, url: `/${dir}` }
 })

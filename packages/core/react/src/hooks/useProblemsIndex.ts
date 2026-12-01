@@ -1,14 +1,11 @@
 import { useMemo } from 'react'
 
 // 约定：当前应用的页面目录为 `solutions/<solver>/<day>/...`
-// 我们通过 import.meta.glob 捕获这些路径，以推导 solver 名称与 day 目录。
+// 只取文件路径，用于推导 solver 名称和 day 目录。
+const paths = Object.keys(import.meta.glob('/solutions/*/*/**'))
+
 export default function useProblemsIndex() {
-  // 仅需路径，不加载模块；绝对以包根为基（Vite 会将以 / 开头解析为项目根）
-  const files = import.meta.glob('/solutions/*/*/**', { eager: false })
-
   return useMemo(() => {
-    const paths = Object.keys(files)
-
     // 提取 solver 与 day，基于结构：/solutions/{solver}/{day}/...
     const tuples: Array<{ solver: string, day: string | null }> = []
 
@@ -52,5 +49,5 @@ export default function useProblemsIndex() {
     const dirs = Array.from({ length: maxDays }, (_, i) => String(i + 1).padStart(2, '0'))
 
     return { allSolvers, dirs }
-  }, [files])
+  }, [])
 }

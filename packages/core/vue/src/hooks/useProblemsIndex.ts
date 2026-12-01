@@ -5,11 +5,9 @@ import { computed } from 'vue'
 // 我们通过 import.meta.glob 捕获这些路径，以推导 solver 名称与 day 目录。
 export default function useProblemsIndex() {
   // 仅需路径，不加载模块；绝对以包根为基（Vite 会将以 / 开头解析为项目根）
-  const files = import.meta.glob('/solutions/*/*/**', { eager: false })
+  const paths = Object.keys(import.meta.glob('/solutions/*/*/**'))
 
   const result = computed(() => {
-    const paths = Object.keys(files)
-
     // 提取 solver 与 day
     const tuples: Array<{ solver: string, day: string | null }> = []
 

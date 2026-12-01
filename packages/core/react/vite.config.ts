@@ -30,7 +30,7 @@ export default defineConfig({
     tailwindcss(),
     Pages({
       dirs: 'solutions',
-      exclude: ['lib', 'layout'],
+      exclude: ['lib', 'layout', '**/*.spec.*', '**/*.test.*', '**/__tests__/**'],
     }),
   ],
   resolve: {
@@ -38,5 +38,9 @@ export default defineConfig({
       '@': path.resolve(__dirname, './src'),
       '@layout': path.resolve(__dirname, './layout'),
     },
+  },
+  optimizeDeps: {
+    // 解答页异步加载，预打包滚动区域组件以免首次打开时重新优化 React 依赖。
+    include: ['@radix-ui/react-scroll-area'],
   },
 })

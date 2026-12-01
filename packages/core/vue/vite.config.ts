@@ -13,7 +13,10 @@ export default defineConfig({
       include: [/\.vue$/, /\.md$/],
     }),
     tailwindcss(),
-    Pages({ dirs: 'solutions', exclude: ['lib', 'layout'] }),
+    Pages({
+      dirs: 'solutions',
+      exclude: ['lib', 'layout', '**/*.spec.*', '**/*.test.*', '**/__tests__/**'],
+    }),
     Markdown({
       markdownItSetup(md) {
         md.use(markdownItPrism)

@@ -3,22 +3,29 @@
   "type": "module",
   "version": "0.0.0",
   "private": false,
-  "exports": {
-    ".": {
-      "types": "./dist/types/index.d.ts",
-      "import": "./dist/es/index.mjs",
-      "require": "./dist/umd/index.cjs"
-    }
-  },
-  "main": "./dist/umd/index.cjs",
-  "module": "./dist/es/index.mjs",
-  "types": "./dist/types/index.d.ts",
+  "exports": "./src/index.ts",
+  "main": "./src/index.ts",
+  "module": "./src/index.ts",
+  "types": "./src/index.ts",
   "files": [
     "dist"
   ],
+  "publishConfig": {
+    "exports": {
+      ".": {
+        "types": "./dist/types/index.d.ts",
+        "import": "./dist/es/index.mjs",
+        "require": "./dist/umd/index.cjs"
+      }
+    },
+    "main": "./dist/umd/index.cjs",
+    "module": "./dist/es/index.mjs",
+    "types": "./dist/types/index.d.ts"
+  },
   "scripts": {
     "build": "vite build",
-    "build:watch": "vite build --watch"
+    "build:watch": "vite build --watch",
+    "prepack": "pnpm run build"
   },
   "devDependencies": {
     "typescript": "~5.9.3",

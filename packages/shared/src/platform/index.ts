@@ -1,2 +1,2 @@
-export * from './core'
-export * from './problems'
+export * from './core/index.ts'
+export * from './problems/index.ts'

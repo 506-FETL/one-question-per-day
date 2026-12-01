@@ -39,6 +39,10 @@ export default defineConfig({
       '@': path.resolve(__dirname, './src'),
     },
   },
+  optimizeDeps: {
+    // 题目页异步加载，预打包滚动区域组件以免首次打开时重新优化 React 依赖。
+    include: ['@radix-ui/react-scroll-area'],
+  },
   build: {
     chunkSizeWarningLimit: 800,
     rollupOptions: {
