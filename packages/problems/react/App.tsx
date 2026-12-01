@@ -1,6 +1,7 @@
 import { defaultUrlDay } from '@one-question-per-day/shared'
 import { Suspense } from 'react'
 import {
+  useLocation,
   useNavigate,
   useRoutes,
 } from 'react-router-dom'
@@ -23,7 +24,8 @@ const allProblems = dirs.map((dir) => {
 
 function App() {
   const navigate = useNavigate()
-  const urlDay = localStorage.getItem('urlDay') || defaultUrlDay
+  const { pathname } = useLocation()
+  const urlDay = pathname === '/' ? localStorage.getItem('urlDay') || defaultUrlDay : pathname
 
   return (
     <div className="relative min-h-screen flex flex-col bg-linear-to-br">
@@ -37,7 +39,7 @@ function App() {
             localStorage.setItem('urlDay', day)
             navigate(day)
           }}
-          defaultValue={urlDay}
+          value={urlDay}
         >
           <SelectTrigger size="sm">
             <SelectValue placeholder="select Day" />

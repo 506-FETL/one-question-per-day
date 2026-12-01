@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { defaultUrlDay } from '@one-question-per-day/shared'
-import { onMounted, ref, watch } from 'vue'
-import { RouterView, useRouter } from 'vue-router'
+import { computed } from 'vue'
+import { RouterView, useRoute, useRouter } from 'vue-router'
 import ModeToggle from '@/components/ModeToggle.vue'
 import {
   Select,
@@ -13,7 +13,7 @@ import {
 import { SkeletonCard } from './layout'
 
 const router = useRouter()
-const urlDay = ref(localStorage.getItem('urlDay') || defaultUrlDay)
+const route = useRoute()
 
 const paths = Object.keys(import.meta.glob('./problems/*/index.vue'))
 const dirs = Array.from(new Set(paths.map(p => p.split('/')[2]))).sort()
@@ -21,17 +21,13 @@ const allProblems = dirs.map((dir) => {
   return { day: dir, url: `/${dir}` }
 })
 
-watch(urlDay, (val, oldVal) => {
-  if (val && val !== oldVal) {
-    localStorage.setItem('urlDay', val)
-    if (router.currentRoute.value.path !== val)
-      router.push(val)
-  }
-})
-
-onMounted(() => {
-  if (router.currentRoute.value.path !== urlDay.value)
-    router.replace(urlDay.value)
+const urlDay = computed({
+  get: () => route.path === '/' ? localStorage.getItem('urlDay') || defaultUrlDay : route.path,
+  set: (day) => {
+    localStorage.setItem('urlDay', day)
+    if (route.path !== day)
+      router.push(day)
+  },
 })
 </script>
 

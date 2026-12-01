@@ -1,19 +1,16 @@
-import * as React from 'react'
 import { ProblemAnswer, ProblemDescription, Problems } from '../../layout'
+import Counter from './Counter'
 import Description from './README.mdx'
 
-function index() {
+export default function Problem() {
   return (
     <Problems>
       <ProblemDescription>
         <Description />
       </ProblemDescription>
       <ProblemAnswer>
-        {/* Your answer goes here */}
-        <div>Answer</div>
+        <Counter />
       </ProblemAnswer>
     </Problems>
   )
 }
-
-export default index

@@ -1,0 +1,30 @@
+<script setup lang="ts">
+import { defineComponent, h, ref } from 'vue'
+
+function useIsMounted() {
+  return () => false // TODO: 查询当前组件挂载状态。
+}
+
+const visible = ref(true)
+const DeferredUpdate = defineComponent({
+  setup() {
+    const isMounted = useIsMounted()
+    const result = ref('')
+    function start() {
+      result.value = '等待中'
+      setTimeout(() => {
+        if (isMounted())
+          result.value = '已完成'
+      }, 500)
+    }
+    return () => h('button', { type: 'button', onClick: start }, `执行异步任务 ${result.value}`)
+  },
+})
+</script>
+
+<template>
+  <section>
+    <button type="button" @click="visible = !visible">切换子组件</button>
+    <DeferredUpdate v-if="visible" />
+  </section>
+</template>

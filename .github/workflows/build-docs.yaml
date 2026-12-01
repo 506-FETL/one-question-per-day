@@ -6,6 +6,9 @@ on:
       - main
     paths:
       - 'packages/docs/**'
+      - 'packages/problems/base/**'
+      - 'packages/problems/react/problems/**'
+      - 'packages/problems/vue/problems/**'
 
 jobs:
 

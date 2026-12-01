@@ -1,0 +1,14 @@
+import { expect, it } from 'vitest'
+import { createInstance } from './createInstance'
+
+it('建立原型，并采用构造器主动返回的对象', () => {
+  function Packet(value = 0) {
+    Object.assign(this, { value })
+  }
+  function Override() {
+    return { replaced: true }
+  }
+  expect(createInstance(Packet, 6)).toBeInstanceOf(Packet)
+  expect(createInstance(Packet, 6)).toHaveProperty('value', 6)
+  expect(createInstance(Override)).toEqual({ replaced: true })
+})
